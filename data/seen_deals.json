@@ -688,6 +688,32 @@
     "return_date": "2027-04-30",
     "source": "google_flights_explore"
   },
+  "EWR-DUB-2027-04-24-2027-05-01-b300": {
+    "airline": "United",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-04-24",
+    "destination": "DUB",
+    "first_seen": "2026-11-28T23:49:28.818445+00:00",
+    "last_seen": "2026-11-28T23:49:28.818445+00:00",
+    "origin": "EWR",
+    "price": 310.0,
+    "return_date": "2027-05-01",
+    "source": "google_flights_explore"
+  },
+  "EWR-DUB-2027-04-24-2027-05-08-b300": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-04-24",
+    "destination": "DUB",
+    "first_seen": "2026-11-28T23:49:35.389707+00:00",
+    "last_seen": "2026-11-28T23:49:35.389707+00:00",
+    "origin": "EWR",
+    "price": 319.0,
+    "return_date": "2027-05-08",
+    "source": "google_flights_explore"
+  },
   "EWR-DUB-2027-05-07-2027-05-14-b300": {
     "airline": "United",
     "currency": "USD",
@@ -803,6 +829,32 @@
     "origin": "EWR",
     "price": 348.0,
     "return_date": "2027-05-21",
+    "source": "google_flights_explore"
+  },
+  "EWR-DUB-2027-05-15-2027-05-22-b325": {
+    "airline": "United",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-05-15",
+    "destination": "DUB",
+    "first_seen": "2026-11-28T23:49:53.507966+00:00",
+    "last_seen": "2026-11-28T23:49:53.507966+00:00",
+    "origin": "EWR",
+    "price": 349.0,
+    "return_date": "2027-05-22",
+    "source": "google_flights_explore"
+  },
+  "EWR-DUB-2027-05-15-2027-05-29-b325": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-05-15",
+    "destination": "DUB",
+    "first_seen": "2026-11-28T23:49:43.868649+00:00",
+    "last_seen": "2026-11-28T23:49:43.868649+00:00",
+    "origin": "EWR",
+    "price": 339.0,
+    "return_date": "2027-05-29",
     "source": "google_flights_explore"
   },
   "EWR-EDI-2027-03-12-2027-03-19-b400": {
@@ -985,6 +1037,19 @@
     "origin": "EWR",
     "price": 324.0,
     "return_date": "2027-05-07",
+    "source": "google_flights_explore"
+  },
+  "EWR-FCO-2027-04-24-2027-05-08-b300": {
+    "airline": "Icelandair",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-04-24",
+    "destination": "FCO",
+    "first_seen": "2026-11-28T23:49:39.597660+00:00",
+    "last_seen": "2026-11-28T23:49:39.597660+00:00",
+    "origin": "EWR",
+    "price": 324.0,
+    "return_date": "2027-05-08",
     "source": "google_flights_explore"
   },
   "EWR-FCO-2027-05-11-2027-05-25-b275": {
@@ -1637,6 +1702,19 @@
     "return_date": "2027-04-30",
     "source": "google_flights_explore"
   },
+  "EWR-LHR-2027-04-24-2027-05-01-b300": {
+    "airline": "United",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-04-24",
+    "destination": "LHR",
+    "first_seen": "2026-11-28T23:49:26.063973+00:00",
+    "last_seen": "2026-11-28T23:49:26.063973+00:00",
+    "origin": "EWR",
+    "price": 310.0,
+    "return_date": "2027-05-01",
+    "source": "google_flights_explore"
+  },
   "EWR-LHR-2027-05-07-2027-05-14-b300": {
     "airline": "Air Canada",
     "currency": "USD",
@@ -1700,6 +1778,19 @@
     "origin": "EWR",
     "price": 345.0,
     "return_date": "2027-05-21",
+    "source": "google_flights_explore"
+  },
+  "EWR-LHR-2027-05-15-2027-05-22-b325": {
+    "airline": "United",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-05-15",
+    "destination": "LHR",
+    "first_seen": "2026-11-28T23:49:48.892603+00:00",
+    "last_seen": "2026-11-28T23:49:48.892603+00:00",
+    "origin": "EWR",
+    "price": 345.0,
+    "return_date": "2027-05-22",
     "source": "google_flights_explore"
   },
   "EWR-LIS-2027-01-05-2027-01-12-b400": {
@@ -2781,6 +2872,32 @@
     "return_date": "2027-04-30",
     "source": "google_flights_explore"
   },
+  "JFK-DUB-2027-04-24-2027-05-01-b300": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-04-24",
+    "destination": "DUB",
+    "first_seen": "2026-11-28T23:49:33.308128+00:00",
+    "last_seen": "2026-11-28T23:49:33.308128+00:00",
+    "origin": "JFK",
+    "price": 318.0,
+    "return_date": "2027-05-01",
+    "source": "google_flights_explore"
+  },
+  "JFK-DUB-2027-04-24-2027-05-08-b300": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-04-24",
+    "destination": "DUB",
+    "first_seen": "2026-11-28T23:49:23.914115+00:00",
+    "last_seen": "2026-11-28T23:49:23.914115+00:00",
+    "origin": "JFK",
+    "price": 304.0,
+    "return_date": "2027-05-08",
+    "source": "google_flights_explore"
+  },
   "JFK-DUB-2027-05-07-2027-05-14-b300": {
     "airline": "British Airways",
     "currency": "USD",
@@ -2896,6 +3013,32 @@
     "origin": "JFK",
     "price": 339.0,
     "return_date": "2027-05-28",
+    "source": "google_flights_explore"
+  },
+  "JFK-DUB-2027-05-15-2027-05-22-b350": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-05-15",
+    "destination": "DUB",
+    "first_seen": "2026-11-28T23:49:55.593158+00:00",
+    "last_seen": "2026-11-28T23:49:55.593158+00:00",
+    "origin": "JFK",
+    "price": 353.0,
+    "return_date": "2027-05-22",
+    "source": "google_flights_explore"
+  },
+  "JFK-DUB-2027-05-15-2027-05-29-b325": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-05-15",
+    "destination": "DUB",
+    "first_seen": "2026-11-28T23:49:45.979369+00:00",
+    "last_seen": "2026-11-28T23:49:45.979369+00:00",
+    "origin": "JFK",
+    "price": 339.0,
+    "return_date": "2027-05-29",
     "source": "google_flights_explore"
   },
   "JFK-Dubai, UAE-April to June 2027-Flexible-b500": {
@@ -3104,6 +3247,19 @@
     "origin": "JFK",
     "price": 324.0,
     "return_date": "2027-05-07",
+    "source": "google_flights_explore"
+  },
+  "JFK-FCO-2027-04-24-2027-05-08-b300": {
+    "airline": "Icelandair",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-04-24",
+    "destination": "FCO",
+    "first_seen": "2026-11-28T23:49:41.721154+00:00",
+    "last_seen": "2026-11-28T23:49:41.721154+00:00",
+    "origin": "JFK",
+    "price": 324.0,
+    "return_date": "2027-05-08",
     "source": "google_flights_explore"
   },
   "JFK-FCO-2027-05-07-2027-05-21-b300": {
@@ -3403,6 +3559,19 @@
     "origin": "JFK",
     "price": 323.0,
     "return_date": "2027-05-07",
+    "source": "google_flights_explore"
+  },
+  "JFK-LGW-2027-04-24-2027-05-08-b300": {
+    "airline": "Icelandair",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-04-24",
+    "destination": "LGW",
+    "first_seen": "2026-11-28T23:49:37.452737+00:00",
+    "last_seen": "2026-11-28T23:49:37.452737+00:00",
+    "origin": "JFK",
+    "price": 323.0,
+    "return_date": "2027-05-08",
     "source": "google_flights_explore"
   },
   "JFK-LGW-2027-05-08-2027-05-22-b325": {
@@ -3834,6 +4003,19 @@
     "return_date": "2027-04-30",
     "source": "google_flights_explore"
   },
+  "JFK-LHR-2027-04-24-2027-05-01-b300": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-04-24",
+    "destination": "LHR",
+    "first_seen": "2026-11-28T23:49:31.153141+00:00",
+    "last_seen": "2026-11-28T23:49:31.153141+00:00",
+    "origin": "JFK",
+    "price": 310.0,
+    "return_date": "2027-05-01",
+    "source": "google_flights_explore"
+  },
   "JFK-LHR-2027-05-07-2027-05-14-b300": {
     "airline": "British Airways",
     "currency": "USD",
@@ -3923,6 +4105,19 @@
     "origin": "JFK",
     "price": 353.0,
     "return_date": "2027-05-28",
+    "source": "google_flights_explore"
+  },
+  "JFK-LHR-2027-05-15-2027-05-22-b325": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-05-15",
+    "destination": "LHR",
+    "first_seen": "2026-11-28T23:49:51.367307+00:00",
+    "last_seen": "2026-11-28T23:49:51.367307+00:00",
+    "origin": "JFK",
+    "price": 345.0,
+    "return_date": "2027-05-22",
     "source": "google_flights_explore"
   },
   "JFK-Liberia, Costa Rica-2026-11-13-Flexible-b275": {
