@@ -4666,6 +4666,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-New York, USA-January to April 2027-Flexible-b350": {
+    "airline": "Scandinavian Airlines",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to April 2027",
+    "destination": "New York, USA",
+    "first_seen": "2026-11-29T13:17:30.379142+00:00",
+    "last_seen": "2026-11-29T13:17:30.379142+00:00",
+    "origin": "JFK",
+    "price": 356.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-New York, USA-January to March 2027-Flexible-b325": {
     "airline": "British Airways",
     "currency": "USD",
