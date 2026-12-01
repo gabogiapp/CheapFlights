@@ -181,6 +181,32 @@
     "return_date": "2027-05-28",
     "source": "google_flights_explore"
   },
+  "EWR-BCN-2027-05-18-2027-06-01-b350": {
+    "airline": "Tap Air Portugal",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-05-18",
+    "destination": "BCN",
+    "first_seen": "2026-12-01T20:01:51.752532+00:00",
+    "last_seen": "2026-12-01T20:01:51.752532+00:00",
+    "origin": "EWR",
+    "price": 357.0,
+    "return_date": "2027-06-01",
+    "source": "google_flights_explore"
+  },
+  "EWR-BUD-2027-05-18-2027-06-01-b350": {
+    "airline": "SWISS",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-05-18",
+    "destination": "BUD",
+    "first_seen": "2026-12-01T20:02:27.726186+00:00",
+    "last_seen": "2026-12-01T20:02:27.726186+00:00",
+    "origin": "EWR",
+    "price": 365.0,
+    "return_date": "2027-06-01",
+    "source": "google_flights_explore"
+  },
   "EWR-CDG-2026-12-11-2026-12-18-b300": {
     "airline": "United",
     "currency": "USD",
@@ -465,6 +491,19 @@
     "origin": "EWR",
     "price": 310.0,
     "return_date": "2027-05-18",
+    "source": "google_flights_explore"
+  },
+  "EWR-CDG-2027-05-18-2027-06-01-b375": {
+    "airline": "SWISS",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-05-18",
+    "destination": "CDG",
+    "first_seen": "2026-12-01T20:03:27.205058+00:00",
+    "last_seen": "2026-12-01T20:03:27.205058+00:00",
+    "origin": "EWR",
+    "price": 379.0,
+    "return_date": "2027-06-01",
     "source": "google_flights_explore"
   },
   "EWR-DUB-2026-12-11-2026-12-18-b375": {
@@ -1000,6 +1039,19 @@
     "return_date": "2027-05-29",
     "source": "google_flights_explore"
   },
+  "EWR-DUB-2027-05-18-2027-06-01-b325": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-05-18",
+    "destination": "DUB",
+    "first_seen": "2026-12-01T20:01:37.285330+00:00",
+    "last_seen": "2026-12-01T20:01:37.285330+00:00",
+    "origin": "EWR",
+    "price": 339.0,
+    "return_date": "2027-06-01",
+    "source": "google_flights_explore"
+  },
   "EWR-EDI-2027-01-10-2027-01-17-b400": {
     "airline": "Aer Lingus",
     "currency": "USD",
@@ -1063,6 +1115,19 @@
     "origin": "EWR",
     "price": 402.0,
     "return_date": "2027-05-14",
+    "source": "google_flights_explore"
+  },
+  "EWR-EDI-2027-05-18-2027-06-01-b350": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-05-18",
+    "destination": "EDI",
+    "first_seen": "2026-12-01T20:02:56.882141+00:00",
+    "last_seen": "2026-12-01T20:02:56.882141+00:00",
+    "origin": "EWR",
+    "price": 370.0,
+    "return_date": "2027-06-01",
     "source": "google_flights_explore"
   },
   "EWR-FCO-2027-01-22-2027-02-05-b300": {
@@ -1247,6 +1312,19 @@
     "return_date": "2027-05-25",
     "source": "google_flights_explore"
   },
+  "EWR-FCO-2027-05-18-2027-06-01-b375": {
+    "airline": "Aer Lingus",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-05-18",
+    "destination": "FCO",
+    "first_seen": "2026-12-01T20:04:04.931054+00:00",
+    "last_seen": "2026-12-01T20:04:04.931054+00:00",
+    "origin": "EWR",
+    "price": 383.0,
+    "return_date": "2027-06-01",
+    "source": "google_flights_explore"
+  },
   "EWR-HKG-2027-01-05-2027-01-12-b650": {
     "airline": "United",
     "currency": "USD",
@@ -1271,6 +1349,19 @@
     "origin": "EWR",
     "price": 340.0,
     "return_date": "2027-05-18",
+    "source": "google_flights_explore"
+  },
+  "EWR-IST-2027-05-18-2027-06-01-b375": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-05-18",
+    "destination": "IST",
+    "first_seen": "2026-12-01T20:04:39.005438+00:00",
+    "last_seen": "2026-12-01T20:04:39.005438+00:00",
+    "origin": "EWR",
+    "price": 396.0,
+    "return_date": "2027-06-01",
     "source": "google_flights_explore"
   },
   "EWR-LGW-2027-03-31-2027-04-14-b250": {
@@ -3027,6 +3118,19 @@
     "price": 314.0,
     "return_date": "2027-05-18",
     "source": "google_flights_explore"
+  },
+  "JFK-Calgary, Canada-February to April 2027-Flexible-b225": {
+    "airline": "WestJet",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "February to April 2027",
+    "destination": "Calgary, Canada",
+    "first_seen": "2026-12-01T20:01:27.740756+00:00",
+    "last_seen": "2026-12-01T20:01:27.740756+00:00",
+    "origin": "JFK",
+    "price": 229.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
   },
   "JFK-Calgary, Canada-Limited availability in-Flexible-b250": {
     "airline": "WestJet",
@@ -4949,6 +5053,19 @@
     "last_seen": "2026-11-30T02:49:40.618452+00:00",
     "origin": "JFK",
     "price": 366.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
+  "JFK-Milan, Italy-January to February 2027-Flexible-b350": {
+    "airline": "Condor",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to February 2027",
+    "destination": "Milan, Italy",
+    "first_seen": "2026-12-01T20:01:53.252995+00:00",
+    "last_seen": "2026-12-01T20:01:53.252995+00:00",
+    "origin": "JFK",
+    "price": 358.0,
     "return_date": "Flexible",
     "source": "secret_flying"
   },
