@@ -376,6 +376,19 @@
     "return_date": "2027-02-11",
     "source": "google_flights_explore"
   },
+  "EWR-CDG-2027-02-06-2027-02-13-b300": {
+    "airline": "Air France and Delta",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-06",
+    "destination": "CDG",
+    "first_seen": "2026-12-05T17:30:21.119648+00:00",
+    "last_seen": "2026-12-05T17:30:21.119648+00:00",
+    "origin": "EWR",
+    "price": 314.0,
+    "return_date": "2027-02-13",
+    "source": "google_flights_explore"
+  },
   "EWR-CDG-2027-02-17-2027-02-24-b300": {
     "airline": "United",
     "currency": "USD",
@@ -426,6 +439,32 @@
     "origin": "EWR",
     "price": 310.0,
     "return_date": "2027-03-04",
+    "source": "google_flights_explore"
+  },
+  "EWR-CDG-2027-02-27-2027-03-06-b300": {
+    "airline": "Air France and Delta",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-27",
+    "destination": "CDG",
+    "first_seen": "2026-12-05T17:30:25.620831+00:00",
+    "last_seen": "2026-12-05T17:30:25.620831+00:00",
+    "origin": "EWR",
+    "price": 314.0,
+    "return_date": "2027-03-06",
+    "source": "google_flights_explore"
+  },
+  "EWR-CDG-2027-02-27-2027-03-13-b300": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-27",
+    "destination": "CDG",
+    "first_seen": "2026-12-05T17:30:04.576007+00:00",
+    "last_seen": "2026-12-05T17:30:04.576007+00:00",
+    "origin": "EWR",
+    "price": 309.0,
+    "return_date": "2027-03-13",
     "source": "google_flights_explore"
   },
   "EWR-CDG-2027-03-12-2027-03-19-b325": {
@@ -2001,6 +2040,19 @@
     "return_date": "2027-02-14",
     "source": "google_flights_explore"
   },
+  "EWR-LHR-2027-02-06-2027-02-13-b300": {
+    "airline": "American",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-06",
+    "destination": "LHR",
+    "first_seen": "2026-12-05T17:30:18.923990+00:00",
+    "last_seen": "2026-12-05T17:30:18.923990+00:00",
+    "origin": "EWR",
+    "price": 314.0,
+    "return_date": "2027-02-13",
+    "source": "google_flights_explore"
+  },
   "EWR-LHR-2027-02-12-2027-02-19-b300": {
     "airline": "Air Canada",
     "currency": "USD",
@@ -2077,6 +2129,19 @@
     "origin": "EWR",
     "price": 336.0,
     "return_date": "2027-03-07",
+    "source": "google_flights_explore"
+  },
+  "EWR-LHR-2027-02-27-2027-03-06-b300": {
+    "airline": "American",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-27",
+    "destination": "LHR",
+    "first_seen": "2026-12-05T17:30:23.382753+00:00",
+    "last_seen": "2026-12-05T17:30:23.382753+00:00",
+    "origin": "EWR",
+    "price": 314.0,
+    "return_date": "2027-03-06",
     "source": "google_flights_explore"
   },
   "EWR-LHR-2027-03-10-2027-03-17-b300": {
@@ -2495,6 +2560,19 @@
     "return_date": "2027-02-18",
     "source": "google_flights_explore"
   },
+  "EWR-MAD-2027-02-06-2027-02-20-b300": {
+    "airline": "Tap Air Portugal",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-06",
+    "destination": "MAD",
+    "first_seen": "2026-12-05T17:29:57.784882+00:00",
+    "last_seen": "2026-12-05T17:29:57.784882+00:00",
+    "origin": "EWR",
+    "price": 305.0,
+    "return_date": "2027-02-20",
+    "source": "google_flights_explore"
+  },
   "EWR-MAD-2027-02-17-2027-03-03-b225": {
     "airline": "Tap Air Portugal",
     "currency": "USD",
@@ -2688,6 +2766,19 @@
     "origin": "EWR",
     "price": 305.0,
     "return_date": "2027-02-18",
+    "source": "google_flights_explore"
+  },
+  "EWR-ORY-2027-02-06-2027-02-20-b300": {
+    "airline": "Tap Air Portugal",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-06",
+    "destination": "ORY",
+    "first_seen": "2026-12-05T17:29:55.635431+00:00",
+    "last_seen": "2026-12-05T17:29:55.635431+00:00",
+    "origin": "EWR",
+    "price": 305.0,
+    "return_date": "2027-02-20",
     "source": "google_flights_explore"
   },
   "EWR-ORY-2027-02-17-2027-03-03-b225": {
@@ -3366,6 +3457,32 @@
     "return_date": "2027-02-18",
     "source": "google_flights_explore"
   },
+  "JFK-CDG-2027-02-06-2027-02-13-b300": {
+    "airline": "Air France",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-06",
+    "destination": "CDG",
+    "first_seen": "2026-12-05T17:30:14.172760+00:00",
+    "last_seen": "2026-12-05T17:30:14.172760+00:00",
+    "origin": "JFK",
+    "price": 310.0,
+    "return_date": "2027-02-13",
+    "source": "google_flights_explore"
+  },
+  "JFK-CDG-2027-02-06-2027-02-20-b300": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-06",
+    "destination": "CDG",
+    "first_seen": "2026-12-05T17:30:06.947697+00:00",
+    "last_seen": "2026-12-05T17:30:06.947697+00:00",
+    "origin": "JFK",
+    "price": 309.0,
+    "return_date": "2027-02-20",
+    "source": "google_flights_explore"
+  },
   "JFK-CDG-2027-02-17-2027-02-24-b300": {
     "airline": "Air France",
     "currency": "USD",
@@ -3455,6 +3572,32 @@
     "origin": "JFK",
     "price": 309.0,
     "return_date": "2027-03-11",
+    "source": "google_flights_explore"
+  },
+  "JFK-CDG-2027-02-27-2027-03-06-b300": {
+    "airline": "Air France and Delta",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-27",
+    "destination": "CDG",
+    "first_seen": "2026-12-05T17:30:27.869690+00:00",
+    "last_seen": "2026-12-05T17:30:27.869690+00:00",
+    "origin": "JFK",
+    "price": 314.0,
+    "return_date": "2027-03-06",
+    "source": "google_flights_explore"
+  },
+  "JFK-CDG-2027-02-27-2027-03-13-b300": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-27",
+    "destination": "CDG",
+    "first_seen": "2026-12-05T17:30:09.260992+00:00",
+    "last_seen": "2026-12-05T17:30:09.260992+00:00",
+    "origin": "JFK",
+    "price": 309.0,
+    "return_date": "2027-03-13",
     "source": "google_flights_explore"
   },
   "JFK-CDG-2027-03-12-2027-03-19-b375": {
@@ -5082,6 +5225,19 @@
     "return_date": "2027-02-11",
     "source": "google_flights_explore"
   },
+  "JFK-LHR-2027-02-06-2027-02-13-b300": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-06",
+    "destination": "LHR",
+    "first_seen": "2026-12-05T17:30:11.954579+00:00",
+    "last_seen": "2026-12-05T17:30:11.954579+00:00",
+    "origin": "JFK",
+    "price": 310.0,
+    "return_date": "2027-02-13",
+    "source": "google_flights_explore"
+  },
   "JFK-LHR-2027-02-12-2027-02-19-b300": {
     "airline": "British Airways",
     "currency": "USD",
@@ -5158,6 +5314,19 @@
     "origin": "JFK",
     "price": 310.0,
     "return_date": "2027-03-04",
+    "source": "google_flights_explore"
+  },
+  "JFK-LHR-2027-02-27-2027-03-06-b300": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-27",
+    "destination": "LHR",
+    "first_seen": "2026-12-05T17:30:16.611353+00:00",
+    "last_seen": "2026-12-05T17:30:16.611353+00:00",
+    "origin": "JFK",
+    "price": 310.0,
+    "return_date": "2027-03-06",
     "source": "google_flights_explore"
   },
   "JFK-LHR-2027-03-10-2027-03-17-b300": {
@@ -5654,6 +5823,19 @@
     "return_date": "2027-02-18",
     "source": "google_flights_explore"
   },
+  "JFK-MAD-2027-02-06-2027-02-20-b300": {
+    "airline": "Tap Air Portugal",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-06",
+    "destination": "MAD",
+    "first_seen": "2026-12-05T17:30:00.140162+00:00",
+    "last_seen": "2026-12-05T17:30:00.140162+00:00",
+    "origin": "JFK",
+    "price": 305.0,
+    "return_date": "2027-02-20",
+    "source": "google_flights_explore"
+  },
   "JFK-MAD-2027-02-17-2027-03-03-b225": {
     "airline": "Tap Air Portugal",
     "currency": "USD",
@@ -5691,6 +5873,19 @@
     "origin": "JFK",
     "price": 305.0,
     "return_date": "2027-03-11",
+    "source": "google_flights_explore"
+  },
+  "JFK-MAD-2027-02-27-2027-03-13-b300": {
+    "airline": "Tap Air Portugal",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-27",
+    "destination": "MAD",
+    "first_seen": "2026-12-05T17:30:02.342359+00:00",
+    "last_seen": "2026-12-05T17:30:02.342359+00:00",
+    "origin": "JFK",
+    "price": 305.0,
+    "return_date": "2027-03-13",
     "source": "google_flights_explore"
   },
   "JFK-MAD-2027-03-10-2027-03-24-b225": {
