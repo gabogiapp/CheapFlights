@@ -1494,6 +1494,19 @@
     "return_date": "2027-01-12",
     "source": "google_flights_explore"
   },
+  "EWR-HKG-2027-01-16-2027-01-23-b575": {
+    "airline": "United",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-01-16",
+    "destination": "HKG",
+    "first_seen": "2026-12-05T08:33:55.444431+00:00",
+    "last_seen": "2026-12-05T08:33:55.444431+00:00",
+    "origin": "EWR",
+    "price": 583.0,
+    "return_date": "2027-01-23",
+    "source": "google_flights_explore"
+  },
   "EWR-IST-2027-05-04-2027-05-18-b325": {
     "airline": "British Airways",
     "currency": "USD",
@@ -3052,6 +3065,19 @@
     "origin": "JFK",
     "price": 672.0,
     "return_date": "2027-01-12",
+    "source": "google_flights_explore"
+  },
+  "JFK-BOM-2027-01-16-2027-01-23-b625": {
+    "airline": "IndiGo and Qatar Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-01-16",
+    "destination": "BOM",
+    "first_seen": "2026-12-05T08:33:58.648320+00:00",
+    "last_seen": "2026-12-05T08:33:58.648320+00:00",
+    "origin": "JFK",
+    "price": 626.0,
+    "return_date": "2027-01-23",
     "source": "google_flights_explore"
   },
   "JFK-BOM-2027-03-02-2027-03-09-b350": {
