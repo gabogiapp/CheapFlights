@@ -532,6 +532,19 @@
     "return_date": "2027-03-13",
     "source": "google_flights_explore"
   },
+  "EWR-CDG-2027-02-28-2027-03-07-b300": {
+    "airline": "Air France and Delta",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-28",
+    "destination": "CDG",
+    "first_seen": "2026-12-06T21:24:50.685838+00:00",
+    "last_seen": "2026-12-06T21:24:50.685838+00:00",
+    "origin": "EWR",
+    "price": 314.0,
+    "return_date": "2027-03-07",
+    "source": "google_flights_explore"
+  },
   "EWR-CDG-2027-02-28-2027-03-14-b300": {
     "airline": "British Airways",
     "currency": "USD",
@@ -2404,6 +2417,19 @@
     "return_date": "2027-03-06",
     "source": "google_flights_explore"
   },
+  "EWR-LHR-2027-02-28-2027-03-07-b300": {
+    "airline": "Delta",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-28",
+    "destination": "LHR",
+    "first_seen": "2026-12-06T21:24:48.377978+00:00",
+    "last_seen": "2026-12-06T21:24:48.377978+00:00",
+    "origin": "EWR",
+    "price": 314.0,
+    "return_date": "2027-03-07",
+    "source": "google_flights_explore"
+  },
   "EWR-LHR-2027-03-10-2027-03-17-b300": {
     "airline": "Air Canada",
     "currency": "USD",
@@ -2896,6 +2922,19 @@
     "origin": "EWR",
     "price": 305.0,
     "return_date": "2027-03-11",
+    "source": "google_flights_explore"
+  },
+  "EWR-MAD-2027-02-28-2027-03-07-b350": {
+    "airline": "United",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-28",
+    "destination": "MAD",
+    "first_seen": "2026-12-06T21:25:00.459601+00:00",
+    "last_seen": "2026-12-06T21:25:00.459601+00:00",
+    "origin": "EWR",
+    "price": 364.0,
+    "return_date": "2027-03-07",
     "source": "google_flights_explore"
   },
   "EWR-MAD-2027-02-28-2027-03-14-b350": {
@@ -3509,6 +3548,19 @@
     "return_date": "2027-01-31",
     "source": "google_flights_explore"
   },
+  "JFK-BUD-2027-02-07-2027-02-21-b375": {
+    "airline": "Air Serbia",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-07",
+    "destination": "BUD",
+    "first_seen": "2026-12-06T21:25:02.565199+00:00",
+    "last_seen": "2026-12-06T21:25:02.565199+00:00",
+    "origin": "JFK",
+    "price": 378.0,
+    "return_date": "2027-02-21",
+    "source": "google_flights_explore"
+  },
   "JFK-BUD-2027-02-18-2027-03-04-b375": {
     "airline": "Air Serbia",
     "currency": "USD",
@@ -3520,6 +3572,19 @@
     "origin": "JFK",
     "price": 378.0,
     "return_date": "2027-03-04",
+    "source": "google_flights_explore"
+  },
+  "JFK-BUD-2027-02-28-2027-03-14-b375": {
+    "airline": "Air Serbia",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-28",
+    "destination": "BUD",
+    "first_seen": "2026-12-06T21:25:04.779245+00:00",
+    "last_seen": "2026-12-06T21:25:04.779245+00:00",
+    "origin": "JFK",
+    "price": 378.0,
+    "return_date": "2027-03-14",
     "source": "google_flights_explore"
   },
   "JFK-BUD-2027-04-02-2027-04-16-b375": {
@@ -3834,6 +3899,19 @@
     "return_date": "2027-02-14",
     "source": "google_flights_explore"
   },
+  "JFK-CDG-2027-02-07-2027-02-21-b300": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-07",
+    "destination": "CDG",
+    "first_seen": "2026-12-06T21:24:43.840807+00:00",
+    "last_seen": "2026-12-06T21:24:43.840807+00:00",
+    "origin": "JFK",
+    "price": 309.0,
+    "return_date": "2027-02-21",
+    "source": "google_flights_explore"
+  },
   "JFK-CDG-2027-02-17-2027-02-24-b300": {
     "airline": "Air France",
     "currency": "USD",
@@ -3962,6 +4040,19 @@
     "origin": "JFK",
     "price": 314.0,
     "return_date": "2027-03-07",
+    "source": "google_flights_explore"
+  },
+  "JFK-CDG-2027-02-28-2027-03-14-b300": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-28",
+    "destination": "CDG",
+    "first_seen": "2026-12-06T21:24:46.219474+00:00",
+    "last_seen": "2026-12-06T21:24:46.219474+00:00",
+    "origin": "JFK",
+    "price": 309.0,
+    "return_date": "2027-03-14",
     "source": "google_flights_explore"
   },
   "JFK-CDG-2027-03-12-2027-03-19-b375": {
@@ -4261,6 +4352,19 @@
     "origin": "JFK",
     "price": 388.0,
     "return_date": "2027-01-31",
+    "source": "google_flights_explore"
+  },
+  "JFK-DUB-2027-02-07-2027-02-21-b375": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-07",
+    "destination": "DUB",
+    "first_seen": "2026-12-06T21:25:12.118419+00:00",
+    "last_seen": "2026-12-06T21:25:12.118419+00:00",
+    "origin": "JFK",
+    "price": 388.0,
+    "return_date": "2027-02-21",
     "source": "google_flights_explore"
   },
   "JFK-DUB-2027-02-18-2027-03-04-b375": {
@@ -5316,6 +5420,19 @@
     "return_date": "2027-01-24",
     "source": "google_flights_explore"
   },
+  "JFK-LCY-2027-02-07-2027-02-21-b325": {
+    "airline": "British Airways and Iberia",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-07",
+    "destination": "LCY",
+    "first_seen": "2026-12-06T21:24:55.366908+00:00",
+    "last_seen": "2026-12-06T21:24:55.366908+00:00",
+    "origin": "JFK",
+    "price": 326.0,
+    "return_date": "2027-02-21",
+    "source": "google_flights_explore"
+  },
   "JFK-LCY-2027-02-17-2027-03-03-b325": {
     "airline": "British Airways and Iberia",
     "currency": "USD",
@@ -5860,6 +5977,19 @@
     "origin": "JFK",
     "price": 310.0,
     "return_date": "2027-03-07",
+    "source": "google_flights_explore"
+  },
+  "JFK-LHR-2027-02-28-2027-03-14-b300": {
+    "airline": "American and British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-28",
+    "destination": "LHR",
+    "first_seen": "2026-12-06T21:24:53.274633+00:00",
+    "last_seen": "2026-12-06T21:24:53.274633+00:00",
+    "origin": "JFK",
+    "price": 323.0,
+    "return_date": "2027-03-14",
     "source": "google_flights_explore"
   },
   "JFK-LHR-2027-03-10-2027-03-17-b300": {
@@ -6408,6 +6538,19 @@
     "return_date": "2027-02-14",
     "source": "google_flights_explore"
   },
+  "JFK-MAD-2027-02-07-2027-02-21-b275": {
+    "airline": "Tap Air Portugal",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-07",
+    "destination": "MAD",
+    "first_seen": "2026-12-06T21:24:39.087619+00:00",
+    "last_seen": "2026-12-06T21:24:39.087619+00:00",
+    "origin": "JFK",
+    "price": 285.0,
+    "return_date": "2027-02-21",
+    "source": "google_flights_explore"
+  },
   "JFK-MAD-2027-02-17-2027-03-03-b225": {
     "airline": "Tap Air Portugal",
     "currency": "USD",
@@ -6458,6 +6601,32 @@
     "origin": "JFK",
     "price": 305.0,
     "return_date": "2027-03-13",
+    "source": "google_flights_explore"
+  },
+  "JFK-MAD-2027-02-28-2027-03-07-b350": {
+    "airline": "Delta",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-28",
+    "destination": "MAD",
+    "first_seen": "2026-12-06T21:24:58.230514+00:00",
+    "last_seen": "2026-12-06T21:24:58.230514+00:00",
+    "origin": "JFK",
+    "price": 360.0,
+    "return_date": "2027-03-07",
+    "source": "google_flights_explore"
+  },
+  "JFK-MAD-2027-02-28-2027-03-14-b275": {
+    "airline": "Tap Air Portugal",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-28",
+    "destination": "MAD",
+    "first_seen": "2026-12-06T21:24:41.459120+00:00",
+    "last_seen": "2026-12-06T21:24:41.459120+00:00",
+    "origin": "JFK",
+    "price": 285.0,
+    "return_date": "2027-03-14",
     "source": "google_flights_explore"
   },
   "JFK-MAD-2027-03-10-2027-03-24-b225": {
@@ -6536,6 +6705,32 @@
     "origin": "JFK",
     "price": 385.0,
     "return_date": "2027-01-31",
+    "source": "google_flights_explore"
+  },
+  "JFK-MLA-2027-02-07-2027-02-21-b375": {
+    "airline": "Air Serbia",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-07",
+    "destination": "MLA",
+    "first_seen": "2026-12-06T21:25:06.928248+00:00",
+    "last_seen": "2026-12-06T21:25:06.928248+00:00",
+    "origin": "JFK",
+    "price": 385.0,
+    "return_date": "2027-02-21",
+    "source": "google_flights_explore"
+  },
+  "JFK-MLA-2027-02-28-2027-03-14-b375": {
+    "airline": "Air Serbia",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-28",
+    "destination": "MLA",
+    "first_seen": "2026-12-06T21:25:09.113198+00:00",
+    "last_seen": "2026-12-06T21:25:09.113198+00:00",
+    "origin": "JFK",
+    "price": 385.0,
+    "return_date": "2027-03-14",
     "source": "google_flights_explore"
   },
   "JFK-Madrid, Spain-December 2026 to January -Flexible-b1375": {
