@@ -3431,6 +3431,19 @@
     "return_date": "2026-12-17",
     "source": "google_flights_explore"
   },
+  "EWR-MEL-2027-04-14-2027-04-21-b900": {
+    "airline": "United",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-04-14",
+    "destination": "MEL",
+    "first_seen": "2026-12-09T14:17:01.763464+00:00",
+    "last_seen": "2026-12-09T14:17:01.763464+00:00",
+    "origin": "EWR",
+    "price": 909.0,
+    "return_date": "2027-04-21",
+    "source": "google_flights_explore"
+  },
   "EWR-MEL-2027-05-04-2027-05-11-b7350": {
     "airline": "Qantas and United",
     "currency": "USD",
@@ -4731,6 +4744,19 @@
     "return_date": "2027-02-01",
     "source": "google_flights_explore"
   },
+  "JFK-Cairo, Egypt-February to March 2027-Flexible-b625": {
+    "airline": "Royal Air Maroc",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "February to March 2027",
+    "destination": "Cairo, Egypt",
+    "first_seen": "2026-12-09T14:17:09.045337+00:00",
+    "last_seen": "2026-12-09T14:17:09.045337+00:00",
+    "origin": "JFK",
+    "price": 647.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-Calgary, Canada-February to April 2027-Flexible-b225": {
     "airline": "WestJet",
     "currency": "USD",
@@ -5534,6 +5560,19 @@
     "last_seen": "2026-11-22T20:00:57.543273+00:00",
     "origin": "JFK",
     "price": 524.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
+  "JFK-Dubai, UAE-January to April 2027-Flexible-b575": {
+    "airline": "Saudia",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to April 2027",
+    "destination": "Dubai, UAE",
+    "first_seen": "2026-12-09T14:17:09.045290+00:00",
+    "last_seen": "2026-12-09T14:17:09.045290+00:00",
+    "origin": "JFK",
+    "price": 592.0,
     "return_date": "Flexible",
     "source": "secret_flying"
   },
