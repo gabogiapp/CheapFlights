@@ -3,7 +3,7 @@
 ## Architecture Map (Read Only What You Need)
 - `src/tracker.py`: Main CI/CLI orchestrator (`run_tracker`, priority queue, rate-limit circuit breaker).
 - `src/explore.py`: `ExploreScanner` (`GetExploreDestinations` RPC -> `explore:` history + candidates).
-- `src/verifier.py`: `FlightVerifier` (single-request `ds1_parser` primary, `fli` + Playwright fallbacks, verified baseline recording).
+- `src/verifier.py`: `FlightVerifier` (Playwright Cheapest-tab primary via shared session, `ds1_parser` + `fli` fallbacks, verified baseline recording).
 - `src/state.py`: `StateManager` (`data/seen_deals.json` deduplication + `data/price_history.json` rolling 90d median/MAD/z-score + `classify_deal_anomaly`).
 - `src/pinned.py`: `PinnedWatcher` for booked eCredit monitoring (`config.yaml` `pinned_watches`).
 - `src/secret_flying.py`: Secret Flying NYC mistake-fare scraper.

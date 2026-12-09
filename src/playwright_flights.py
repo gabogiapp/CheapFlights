@@ -15,13 +15,20 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Optional
 
+from src.ds1_parser import RateLimitedError
+
 logger = logging.getLogger(__name__)
+
+_DESKTOP_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36"
+)
 
 _SELF_TRANSFER_RE = re.compile(
     r"\b(?:self[-\s]?transfer|separate\s+tickets?)\b",
     re.IGNORECASE,
 )
-_PRICE_ARIA_RE = re.compile(r"(?:From\s+)?([\d,]+)\s+US\s+dollars", re.IGNORECASE)
+_PRICE_ARIA_RE = re.compile(r"(?:From\s+)?([\d,]+)\s+(?:US\s+)?dollars", re.IGNORECASE)
 _PRICE_SYMBOL_RE = re.compile(r"\$([\d,]+)")
 _AIRLINE_ARIA_RE = re.compile(r"\bflight\s+with\s+([^.]+)\.", re.IGNORECASE)
 _STOPS_ARIA_RE = re.compile(r"\b(nonstop|(\d+)\s+stops?)\b", re.IGNORECASE)
@@ -303,114 +310,225 @@ _EXTRACT_CARDS_JS = """() => {
 }"""
 
 
-def fetch_cheapest_tab_flights(
-    origin: str,
-    destination: str,
-    dep_date: str,
-    ret_date: Optional[str] = None,
-    max_stops: int = 1,
-    seat: str = "economy",
-    currency: str = "USD",
-    language: str = "en-US",
-    timeout_ms: int = 30000,
-) -> list[dict]:
-    """Launch headless Chromium, open Google Flights, click 'Cheapest', and parse fares."""
+def _chromium_launch_env() -> Optional[dict[str, str]]:
+    """Return environment with local Chromium shared libs if present (WSL fallback)."""
+    local_deps = Path.home() / ".local" / "lib" / "chromium-deps" / "usr" / "lib" / "x86_64-linux-gnu"
+    if not local_deps.is_dir():
+        return None
+    launch_env = os.environ.copy()
+    existing_ld = launch_env.get("LD_LIBRARY_PATH", "")
+    launch_env["LD_LIBRARY_PATH"] = f"{local_deps}:{existing_ld}" if existing_ld else str(local_deps)
+    return launch_env
+
+
+def _is_sorry_page(page: Any) -> bool:
+    """Return True if Google redirected to its CAPTCHA / sorry page."""
     try:
-        from playwright.sync_api import sync_playwright
-    except ImportError:
-        logger.debug("Playwright package is not installed; skipping Cheapest-tab browser check.")
-        return []
+        return "/sorry/" in (page.url or "").lower()
+    except Exception:
+        return False
 
-    url = _build_playwright_url(
-        origin=origin,
-        destination=destination,
-        dep_date=dep_date,
-        ret_date=ret_date,
-        max_stops=max_stops,
-        seat=seat,
-        currency=currency,
-        language=language,
-    )
 
-    captured_rpc_bodies: list[str] = []
+def _wait_cheapest_tab_ready(page: Any, max_wait_ms: int = 4000) -> None:
+    """Wait briefly for Google Flights' Cheapest tab to finish 'Fetching results'."""
+    steps = max(1, max_wait_ms // 500)
+    for _ in range(steps):
+        try:
+            tabs_text = " ".join(page.locator('[role="tab"]').all_inner_texts())
+            if "Fetching" not in tabs_text:
+                return
+        except Exception:
+            return
+        page.wait_for_timeout(500)
 
-    try:
-        launch_env: Optional[dict[str, str]] = None
-        local_deps = Path.home() / ".local" / "lib" / "chromium-deps" / "usr" / "lib" / "x86_64-linux-gnu"
-        if local_deps.is_dir():
-            launch_env = os.environ.copy()
-            existing_ld = launch_env.get("LD_LIBRARY_PATH", "")
-            launch_env["LD_LIBRARY_PATH"] = (
-                f"{local_deps}:{existing_ld}" if existing_ld else str(local_deps)
-            )
 
-        with sync_playwright() as p:
-            browser = p.chromium.launch(
-                headless=True,
-                args=[
-                    "--no-sandbox",
-                    "--disable-dev-shm-usage",
-                    "--disable-blink-features=AutomationControlled",
-                ],
-                env=launch_env,
-            )
+class PlaywrightFlightSession:
+    """Reusable headless Chromium session so multi-route scans avoid cold-launching browsers."""
+
+    def __init__(self) -> None:
+        self._pw_cm: Any = None
+        self._pw: Any = None
+        self._browser: Any = None
+        self._context: Any = None
+        self._unavailable: bool = False
+
+    def __enter__(self) -> "PlaywrightFlightSession":
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        self.close()
+
+    def _ensure_context(self) -> Any:
+        if self._context is not None:
+            return self._context
+        if self._unavailable:
+            return None
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self._unavailable = True
+            logger.debug("Playwright package is not installed; skipping Cheapest-tab browser check.")
+            return None
+
+        self._pw_cm = sync_playwright()
+        self._pw = self._pw_cm.__enter__()
+        self._browser = self._pw.chromium.launch(
+            headless=True,
+            args=[
+                "--no-sandbox",
+                "--disable-dev-shm-usage",
+                "--disable-blink-features=AutomationControlled",
+            ],
+            env=_chromium_launch_env(),
+        )
+        self._context = self._browser.new_context(
+            locale="en-US",
+            viewport={"width": 1280, "height": 900},
+            user_agent=_DESKTOP_USER_AGENT,
+        )
+        self._context.add_init_script(
+            "Object.defineProperty(navigator, 'webdriver', {get: () => undefined})"
+        )
+        return self._context
+
+    def close(self) -> None:
+        """Close browser context and Playwright runtime cleanly."""
+        try:
+            if self._browser is not None:
+                self._browser.close()
+        except Exception:
+            pass
+        finally:
+            self._browser = None
+            self._context = None
+
+        try:
+            if self._pw_cm is not None:
+                self._pw_cm.__exit__(None, None, None)
+        except Exception:
+            pass
+        finally:
+            self._pw_cm = None
+            self._pw = None
+
+    def fetch_cheapest_tab_flights(
+        self,
+        origin: str,
+        destination: str,
+        dep_date: str,
+        ret_date: Optional[str] = None,
+        max_stops: int = 1,
+        seat: str = "economy",
+        currency: str = "USD",
+        language: str = "en-US",
+        timeout_ms: int = 30000,
+        raise_on_rate_limit: bool = False,
+    ) -> list[dict]:
+        """Open Google Flights in this shared context, click 'Cheapest', and parse fares."""
+        try:
+            context = self._ensure_context()
+        except Exception as e:
+            logger.warning(f"Playwright unavailable for {origin}->{destination} on {dep_date}: {e}")
+            self._unavailable = True
+            return []
+
+        if context is None:
+            return []
+
+        url = _build_playwright_url(
+            origin=origin,
+            destination=destination,
+            dep_date=dep_date,
+            ret_date=ret_date,
+            max_stops=max_stops,
+            seat=seat,
+            currency=currency,
+            language=language,
+        )
+
+        captured_rpc_bodies: list[str] = []
+        raw_cards: list[dict[str, str]] = []
+        page = context.new_page()
+
+        def _on_response(resp: Any) -> None:
             try:
-                context = browser.new_context(
-                    locale="en-US",
-                    viewport={"width": 1280, "height": 900},
-                )
-                page = context.new_page()
-                page.add_init_script(
-                    "Object.defineProperty(navigator, 'webdriver', {get: () => undefined})"
-                )
+                if page.is_closed():
+                    return
+                if "GetShoppingResults" in (resp.url or "") and resp.status == 200:
+                    captured_rpc_bodies.append(resp.text())
+            except Exception:
+                pass
 
-                def _on_response(resp) -> None:
+        try:
+            page.on("response", _on_response)
+            page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+
+            if _is_sorry_page(page):
+                msg = f"Google served /sorry/index CAPTCHA in Playwright for {origin}->{destination}"
+                if raise_on_rate_limit:
+                    raise RateLimitedError(msg)
+                logger.warning(msg)
+                return []
+
+            # Dismiss Google consent wall if shown (common on EU/cloud IPs).
+            for label in ("Reject all", "Accept all"):
+                btn = page.get_by_role("button", name=label)
+                if btn.count() > 0:
                     try:
-                        if "GetShoppingResults" in resp.url and resp.status == 200:
-                            captured_rpc_bodies.append(resp.text())
+                        btn.first.click(timeout=2000)
+                        page.wait_for_timeout(800)
+                        break
                     except Exception:
                         pass
 
-                page.on("response", _on_response)
-                page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+            # Wait for flight tabs / initial results to render.
+            try:
+                page.wait_for_selector('[role="tab"]', timeout=12000)
+            except Exception:
+                if _is_sorry_page(page):
+                    msg = f"Google served /sorry/index CAPTCHA in Playwright for {origin}->{destination}"
+                    if raise_on_rate_limit:
+                        raise RateLimitedError(msg)
+                    logger.warning(msg)
+                    return []
 
-                # Dismiss Google consent wall if shown (common on EU/cloud IPs).
-                for label in ("Reject all", "Accept all"):
-                    btn = page.get_by_role("button", name=label)
-                    if btn.count() > 0:
-                        try:
-                            btn.first.click(timeout=2000)
-                            page.wait_for_timeout(800)
-                            break
-                        except Exception:
-                            pass
+            if _is_sorry_page(page):
+                msg = f"Google served /sorry/index CAPTCHA in Playwright for {origin}->{destination}"
+                if raise_on_rate_limit:
+                    raise RateLimitedError(msg)
+                logger.warning(msg)
+                return []
 
-                # Wait for flight tabs / initial results to render.
+            _wait_cheapest_tab_ready(page, max_wait_ms=4000)
+
+            # Capture initial rendered cards before clicking Cheapest, because
+            # headless tab-switch RPCs can be rejected by BotGuard on some IPs.
+            raw_cards = list(page.evaluate(_EXTRACT_CARDS_JS) or [])
+
+            cheapest_tab = page.locator('[role="tab"]').filter(has_text="Cheapest")
+            if cheapest_tab.count() > 0:
                 try:
-                    page.wait_for_selector('[role="tab"]', timeout=12000)
-                    page.wait_for_timeout(1500)
-                except Exception:
-                    pass
-
-                # Capture initial rendered cards before clicking Cheapest, because
-                # headless tab-switch RPCs can be rejected by BotGuard on some IPs.
-                raw_cards = list(page.evaluate(_EXTRACT_CARDS_JS) or [])
-
-                cheapest_tab = page.locator('[role="tab"]').filter(has_text="Cheapest")
-                if cheapest_tab.count() > 0:
+                    cheapest_tab.first.click(timeout=5000)
                     try:
-                        cheapest_tab.first.click(timeout=5000)
-                        try:
-                            page.wait_for_load_state("networkidle", timeout=6000)
-                        except Exception:
-                            page.wait_for_timeout(2500)
-                        post_click_cards = page.evaluate(_EXTRACT_CARDS_JS) or []
-                        if post_click_cards:
-                            raw_cards.extend(post_click_cards)
-                    except Exception as e:
-                        logger.debug(f"Could not click Cheapest tab: {e}")
-            finally:
-                browser.close()
+                        page.wait_for_load_state("networkidle", timeout=5000)
+                    except Exception:
+                        page.wait_for_timeout(2000)
+                    _wait_cheapest_tab_ready(page, max_wait_ms=3000)
+                    post_click_cards = page.evaluate(_EXTRACT_CARDS_JS) or []
+                    if post_click_cards:
+                        raw_cards.extend(post_click_cards)
+                except Exception as e:
+                    logger.debug(f"Could not click Cheapest tab: {e}")
+        except RateLimitedError:
+            raise
+        except Exception as e:
+            logger.warning(f"Playwright Cheapest-tab lookup unavailable for {origin}->{destination} on {dep_date}: {e}")
+            return []
+        finally:
+            try:
+                page.close()
+            except Exception:
+                pass
 
         results: list[dict] = []
         for body in captured_rpc_bodies:
@@ -425,6 +543,45 @@ def fetch_cheapest_tab_flights(
         results.extend(dom_results)
         return results
 
-    except Exception as e:
-        logger.warning(f"Playwright Cheapest-tab lookup unavailable for {origin}->{destination} on {dep_date}: {e}")
-        return []
+
+def fetch_cheapest_tab_flights(
+    origin: str,
+    destination: str,
+    dep_date: str,
+    ret_date: Optional[str] = None,
+    max_stops: int = 1,
+    seat: str = "economy",
+    currency: str = "USD",
+    language: str = "en-US",
+    timeout_ms: int = 30000,
+    session: Optional[PlaywrightFlightSession] = None,
+    raise_on_rate_limit: bool = False,
+) -> list[dict]:
+    """Launch headless Chromium (or reuse session), open Google Flights, click 'Cheapest', and parse fares."""
+    if session is not None:
+        return session.fetch_cheapest_tab_flights(
+            origin=origin,
+            destination=destination,
+            dep_date=dep_date,
+            ret_date=ret_date,
+            max_stops=max_stops,
+            seat=seat,
+            currency=currency,
+            language=language,
+            timeout_ms=timeout_ms,
+            raise_on_rate_limit=raise_on_rate_limit,
+        )
+
+    with PlaywrightFlightSession() as temp_session:
+        return temp_session.fetch_cheapest_tab_flights(
+            origin=origin,
+            destination=destination,
+            dep_date=dep_date,
+            ret_date=ret_date,
+            max_stops=max_stops,
+            seat=seat,
+            currency=currency,
+            language=language,
+            timeout_ms=timeout_ms,
+            raise_on_rate_limit=raise_on_rate_limit,
+        )

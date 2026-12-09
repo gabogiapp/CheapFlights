@@ -12,6 +12,7 @@ from fli.search.flights import FlightSearchFilters, SearchFlights
 
 from src.ds1_parser import RateLimitedError, query_ds1_flights
 from src.models import DealType, FlightDeal, PinnedWatch
+from src.playwright_flights import PlaywrightFlightSession, fetch_cheapest_tab_flights
 from src.state import StateManager
 
 logger = logging.getLogger(__name__)
@@ -42,11 +43,13 @@ class PinnedWatcher:
         currency: str = "USD",
         max_layover_hours: float = 6.0,
         state_mgr: Optional[StateManager] = None,
+        pw_session: Optional[PlaywrightFlightSession] = None,
     ):
         self.watches = watches
         self.currency = currency
         self.max_layover_minutes = int(max_layover_hours * 60)
         self.state_mgr = state_mgr
+        self.pw_session = pw_session
         self.search_client = SearchFlights()
 
     def search_via_fli(self, watch: PinnedWatch) -> Optional[FlightDeal]:
@@ -203,9 +206,57 @@ class PinnedWatcher:
             logger.warning(f"ds1 lookup failed for {watch.origin}->{watch.destination}: {e}")
             return None
 
+    def search_via_playwright(self, watch: PinnedWatch) -> Optional[FlightDeal]:
+        """Search Google Flights Cheapest tab via Playwright so lower OTA fares aren't missed."""
+        flights = fetch_cheapest_tab_flights(
+            origin=watch.origin,
+            destination=watch.destination,
+            dep_date=watch.departure_date,
+            ret_date=watch.return_date,
+            max_stops=1,
+            seat=watch.cabin_class,
+            currency=self.currency,
+            session=self.pw_session,
+            raise_on_rate_limit=True,
+        )
+        if not flights:
+            return None
+
+        best_flight = min(flights, key=lambda f: f["price"])
+        price = float(best_flight["price"])
+        if price <= 0:
+            return None
+
+        airlines = best_flight.get("airlines") or ["Various"]
+        deep_link = google_flights_url(
+            watch.origin,
+            watch.destination,
+            watch.departure_date,
+            watch.return_date,
+            currency=self.currency,
+        )
+        return FlightDeal(
+            origin=watch.origin,
+            destination=watch.destination,
+            departure_date=watch.departure_date,
+            return_date=watch.return_date,
+            price=price,
+            currency=self.currency,
+            deal_type=DealType.REPRICE_CREDIT,
+            airline=", ".join(airlines),
+            stops=best_flight.get("stops", 1),
+            duration_minutes=best_flight.get("total_duration"),
+            booked_price=watch.booked_price,
+            potential_savings=(watch.booked_price - price) if watch.booked_price and price < watch.booked_price else None,
+            deep_link=deep_link,
+            notes=watch.notes,
+            source="playwright_cheapest",
+        )
+
     def check_all(self) -> list[FlightDeal]:
         """Check all configured pinned watches and return qualifying drop deals."""
         qualifying_deals: list[FlightDeal] = []
+        pw_rate_limited = False
 
         for watch in self.watches:
             logger.info(
@@ -213,16 +264,27 @@ class PinnedWatcher:
                 f"({watch.departure_date} to {watch.return_date}, target: ${watch.target_price})"
             )
 
-            # Try single-request ds:1 parser first to avoid fli's multi-request throttle
+            # 1. Try Playwright Cheapest-tab first (captures JS-only / OTA fares)
             deal: Optional[FlightDeal] = None
-            rate_limited = False
-            try:
-                deal = self.search_via_fast_flights_fallback(watch)
-            except RateLimitedError as e:
-                logger.warning(f"Pinned watch {watch.origin}->{watch.destination} hit rate limit: {e}")
-                rate_limited = True
+            if not pw_rate_limited:
+                try:
+                    deal = self.search_via_playwright(watch)
+                except RateLimitedError as e:
+                    logger.warning(f"Pinned Playwright {watch.origin}->{watch.destination} rate limited: {e}")
+                    pw_rate_limited = True
+                except Exception as e:
+                    logger.debug(f"Pinned Playwright lookup failed for {watch.origin}->{watch.destination}: {e}")
 
-            # Fall back to fli SearchFlights only if not rate-limited
+            # 2. Fallback to single-request ds:1 parser if Playwright unavailable/empty/blocked
+            rate_limited = False
+            if not deal:
+                try:
+                    deal = self.search_via_fast_flights_fallback(watch)
+                except RateLimitedError as e:
+                    logger.warning(f"Pinned watch {watch.origin}->{watch.destination} hit rate limit: {e}")
+                    rate_limited = True
+
+            # 3. Fall back to fli SearchFlights only if not rate-limited
             if not deal and not rate_limited:
                 logger.info(f"Trying fli SearchFlights fallback for {watch.origin} -> {watch.destination}")
                 deal = self.search_via_fli(watch)

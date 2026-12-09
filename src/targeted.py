@@ -9,7 +9,7 @@ import urllib.parse
 
 from src.ds1_parser import build_itinerary_booking_url, query_ds1_flights
 from src.models import DealType, FlightDeal, TargetedWatch, WatchMode
-from src.playwright_flights import fetch_cheapest_tab_flights, flight_result_to_dict
+from src.playwright_flights import PlaywrightFlightSession, fetch_cheapest_tab_flights, flight_result_to_dict
 from src.watches import WatchManager
 
 logger = logging.getLogger(__name__)
@@ -88,9 +88,11 @@ class TargetedTripScanner:
         self,
         watch_manager: Optional[WatchManager] = None,
         currency: str = "USD",
+        pw_session: Optional[PlaywrightFlightSession] = None,
     ):
         self.watch_manager = watch_manager or WatchManager()
         self.currency = currency
+        self.pw_session = pw_session
 
     def scan_all(self) -> list[FlightDeal]:
         """Scan all active watches and return qualified flight deals."""
@@ -438,6 +440,7 @@ class TargetedTripScanner:
             seat=seat,
             currency=self.currency,
             language="en-US",
+            session=self.pw_session,
         )
 
     def _query_via_fli(

@@ -100,6 +100,7 @@ def test_verifier_records_rejected_live_price_into_verified_history(tmp_path, mo
     state = _make_state(tmp_path)
     verifier = FlightVerifier(cfg, state_mgr=state)
 
+    monkeypatch.setattr("src.verifier.fetch_cheapest_tab_flights", lambda **kw: [])
     monkeypatch.setattr(
         "src.verifier.query_ds1_flights",
         lambda **kw: [{"price": 790.0, "airlines": ["United"], "stops": 0, "total_duration": 420}],
@@ -128,6 +129,7 @@ def test_verifier_catches_statistical_drop_above_regional_ceiling(tmp_path, monk
     _seed_observations(state, "EWR", "NRT", [1400.0, 1450.0, 1380.0, 1420.0], dep_month="2027-05", source="verified")
     verifier = FlightVerifier(cfg, state_mgr=state)
 
+    monkeypatch.setattr("src.verifier.fetch_cheapest_tab_flights", lambda **kw: [])
     monkeypatch.setattr(
         "src.verifier.query_ds1_flights",
         lambda **kw: [{"price": 790.0, "airlines": ["ANA"], "stops": 0, "total_duration": 840}],
@@ -158,6 +160,7 @@ def test_verifier_cold_start_explore_bridge_blocks_phantom_and_allows_match(tmp_
     state = _make_state(tmp_path)
     verifier = FlightVerifier(cfg, state_mgr=state)
 
+    monkeypatch.setattr("src.verifier.fetch_cheapest_tab_flights", lambda **kw: [])
     # Phantom mismatch: Explore claimed $720 (-48%), live round-trip is $1450 -> reject & record $1450
     monkeypatch.setattr(
         "src.verifier.query_ds1_flights",
@@ -251,6 +254,7 @@ def test_tracker_circuit_breaker_skips_marking_429_candidates_and_keeps_secret_f
     monkeypatch.setattr("src.tracker.SecretFlyingScanner.scan", lambda self: [sf_deal])
     monkeypatch.setattr("src.targeted.TargetedTripScanner.scan_all", lambda self: [])
     monkeypatch.setattr("src.watches.WatchManager.get_active", lambda self: [])
+    monkeypatch.setattr("src.verifier.fetch_cheapest_tab_flights", lambda **kw: [])
 
     ds1_calls = []
 
@@ -332,3 +336,84 @@ def test_telegram_alert_includes_z_score_and_new_low(monkeypatch):
     )
     assert notifier.send_telegram(deal) is True
     assert "4.5σ outlier • 90d low" in sent["payload"]["text"]
+
+
+def test_verifier_uses_playwright_primary_to_find_cheapest_tab_fare(tmp_path, monkeypatch):
+    """Playwright primary catches Cheapest-tab fares invisible to ds:1/flights endpoints."""
+    cfg = TrackerConfig()
+    state = _make_state(tmp_path)
+    verifier = FlightVerifier(cfg, state_mgr=state)
+
+    ds1_called = {"count": 0}
+
+    def _fake_ds1(**kw):
+        ds1_called["count"] += 1
+        return [{"price": 470.0, "airlines": ["Iberia"], "stops": 1, "total_duration": 520}]
+
+    monkeypatch.setattr(
+        "src.verifier.fetch_cheapest_tab_flights",
+        lambda **kw: [{"price": 375.0, "airlines": ["TAP Air Portugal"], "stops": 1, "total_duration": 560}],
+    )
+    monkeypatch.setattr("src.verifier.query_ds1_flights", _fake_ds1)
+
+    deal = FlightDeal(
+        origin="EWR",
+        destination="MAD",
+        departure_date="2027-03-03",
+        return_date="2027-03-17",
+        price=285.0,
+        country="Spain",
+        region="Europe",
+    )
+    verified = verifier.verify_deal(deal)
+
+    assert verified is not None
+    assert verified.price == 375.0
+    assert ds1_called["count"] == 0
+    assert state.price_history["EWR-MAD"][0]["price"] == 375.0
+
+
+def test_verifier_playwright_rate_limit_disables_playwright_and_falls_back_to_ds1(tmp_path, monkeypatch):
+    """If Playwright hits /sorry/, pw_rate_limited trips and verifier falls back to ds1 once."""
+    cfg = TrackerConfig()
+    state = _make_state(tmp_path)
+    verifier = FlightVerifier(cfg, state_mgr=state)
+
+    pw_calls = {"count": 0}
+
+    def _pw_sorry(**kw):
+        pw_calls["count"] += 1
+        raise RateLimitedError("sorry page")
+
+    monkeypatch.setattr("src.verifier.fetch_cheapest_tab_flights", _pw_sorry)
+    monkeypatch.setattr(
+        "src.verifier.query_ds1_flights",
+        lambda **kw: [{"price": 395.0, "airlines": ["Aer Lingus"], "stops": 0, "total_duration": 410}],
+    )
+
+    deal1 = FlightDeal(
+        origin="EWR",
+        destination="DUB",
+        departure_date="2027-04-01",
+        return_date="2027-04-08",
+        price=380.0,
+        country="Ireland",
+        region="Europe",
+    )
+    deal2 = FlightDeal(
+        origin="EWR",
+        destination="MAD",
+        departure_date="2027-04-02",
+        return_date="2027-04-09",
+        price=390.0,
+        country="Spain",
+        region="Europe",
+    )
+
+    res1 = verifier.verify_deal(deal1)
+    res2 = verifier.verify_deal(deal2)
+
+    assert res1 is not None and res1.price == 395.0
+    assert res2 is not None and res2.price == 395.0
+    assert verifier.pw_rate_limited is True
+    assert pw_calls["count"] == 1

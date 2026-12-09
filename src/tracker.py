@@ -13,6 +13,7 @@ from src.explore import ExploreScanner
 from src.models import DealType, FlightDeal
 from src.notifier import Notifier
 from src.pinned import PinnedWatcher
+from src.playwright_flights import PlaywrightFlightSession
 from src.secret_flying import SecretFlyingScanner
 from src.state import StateManager
 from src.verifier import FlightVerifier
@@ -64,117 +65,124 @@ def run_tracker(
     logger.info(f"Explore scan completed: found {len(explore_deals)} candidates.")
     all_candidate_deals.extend(explore_deals)
 
-    # 4. Pinned Watches (booked itineraries & reprice eCredit monitor)
-    if config.pinned_watches:
-        logger.info(f"\n>>> [2/3] Checking {len(config.pinned_watches)} Pinned Route Watches...")
-        pinned_watcher = PinnedWatcher(
-            watches=config.pinned_watches,
-            currency=config.currency,
-            max_layover_hours=config.max_layover_hours,
-            state_mgr=state_mgr,
-        )
-        pinned_deals = pinned_watcher.check_all()
-        logger.info(f"Pinned watches check completed: {len(pinned_deals)} qualified deals.")
-        all_candidate_deals.extend(pinned_deals)
-    else:
-        logger.info("\n>>> [2/3] No pinned watches configured in config.yaml.")
-
-    # 5. Secret Flying NYC Mistake-Fare Feed
-    if config.secret_flying_enabled:
-        logger.info("\n>>> [3/4] Scanning Secret Flying NYC feed for mistake fares...")
-        sf_scanner = SecretFlyingScanner(keywords=config.secret_flying_keywords)
-        sf_deals = sf_scanner.scan()
-        logger.info(f"Secret Flying scan completed: {len(sf_deals)} candidate deals found.")
-        all_candidate_deals.extend(sf_deals)
-    else:
-        logger.info("\n>>> [3/4] Secret Flying feed disabled in config.yaml.")
-
-    # 6. Targeted Trip Watches (custom destinations, deadlines, vacation windows)
-    from src.targeted import TargetedTripScanner
-    from src.watches import WatchManager
-
-    watch_mgr = WatchManager()
-    active_watches = watch_mgr.get_active()
-    if active_watches:
-        logger.info(f"\n>>> [4/4] Scanning {len(active_watches)} Custom Targeted Watches...")
-        targeted_scanner = TargetedTripScanner(watch_manager=watch_mgr, currency=config.currency)
-        targeted_deals = targeted_scanner.scan_all()
-        logger.info(f"Targeted watches scan completed: found {len(targeted_deals)} qualified deals.")
-        all_candidate_deals.extend(targeted_deals)
-    else:
-        logger.info("\n>>> [4/4] No custom targeted watches active in data/watches.json.")
-
-    # 7. Deduplication, Live Verification, and Alert Dispatch
-    logger.info("\n>>> Evaluating deals against seen_deals.json...")
-    unseen_candidates: list[FlightDeal] = []
-    skipped_duplicates = 0
-
-    for deal in all_candidate_deals:
-        if state_mgr.is_deal_seen(deal):
-            skipped_duplicates += 1
-            continue
-        unseen_candidates.append(deal)
-
-    logger.info(
-        f"Evaluation summary: {len(all_candidate_deals)} total candidates, "
-        f"{skipped_duplicates} duplicate/already-alerted, {len(unseen_candidates)} unseen candidates to verify."
-    )
-
-    new_alert_deals: list[FlightDeal] = []
-    if unseen_candidates:
-        # Prioritize mistake fares, pre-verified deals, and steep statistical drops before raw price
-        def _candidate_priority(d: FlightDeal) -> tuple[int, float, float, float]:
-            is_high_prio = d.deal_type in (
-                DealType.MISTAKE_FARE,
-                DealType.SECRET_FLYING,
-                DealType.TARGETED_TRIP,
-                DealType.REPRICE_CREDIT,
+    # Share a single Playwright Chromium session across Pinned, Targeted, and Verifier
+    with PlaywrightFlightSession() as pw_session:
+        # 4. Pinned Watches (booked itineraries & reprice eCredit monitor)
+        if config.pinned_watches:
+            logger.info(f"\n>>> [2/3] Checking {len(config.pinned_watches)} Pinned Route Watches...")
+            pinned_watcher = PinnedWatcher(
+                watches=config.pinned_watches,
+                currency=config.currency,
+                max_layover_hours=config.max_layover_hours,
+                state_mgr=state_mgr,
+                pw_session=pw_session,
             )
-            drop = float(d.drop_pct or d.extra_metadata.get("explore_drop_pct") or 0.0)
-            z = float(d.extra_metadata.get("z_score") or d.extra_metadata.get("explore_z_score") or 0.0)
-            return (0 if is_high_prio else 1, -drop, -z, d.price)
+            pinned_deals = pinned_watcher.check_all()
+            logger.info(f"Pinned watches check completed: {len(pinned_deals)} qualified deals.")
+            all_candidate_deals.extend(pinned_deals)
+        else:
+            logger.info("\n>>> [2/3] No pinned watches configured in config.yaml.")
 
-        unseen_candidates.sort(key=_candidate_priority)
+        # 5. Secret Flying NYC Mistake-Fare Feed
+        if config.secret_flying_enabled:
+            logger.info("\n>>> [3/4] Scanning Secret Flying NYC feed for mistake fares...")
+            sf_scanner = SecretFlyingScanner(keywords=config.secret_flying_keywords)
+            sf_deals = sf_scanner.scan()
+            logger.info(f"Secret Flying scan completed: {len(sf_deals)} candidate deals found.")
+            all_candidate_deals.extend(sf_deals)
+        else:
+            logger.info("\n>>> [3/4] Secret Flying feed disabled in config.yaml.")
 
-        # Cap verifications per run to avoid Google HTTP 429 bot blocking on CI runners
-        max_verifications = config.max_verifications_per_run
-        candidates_to_verify = unseen_candidates[:max_verifications]
-        logger.info(
-            f"\n>>> Running Live Verification on top {len(candidates_to_verify)} "
-            f"of {len(unseen_candidates)} unseen candidates..."
-        )
+        # 6. Targeted Trip Watches (custom destinations, deadlines, vacation windows)
+        from src.targeted import TargetedTripScanner
+        from src.watches import WatchManager
 
-        verifier = FlightVerifier(config, state_mgr=state_mgr)
-        import random as _r
-        import time as _t
-        google_requests_sent = 0
-        for cand in candidates_to_verify:
-            is_passthrough = (
-                cand.deal_type in (DealType.REPRICE_CREDIT, DealType.TARGETED_TRIP)
-                or cand.return_date == "Flexible"
-                or not cand.return_date
-                or len(cand.departure_date) != 10
+        watch_mgr = WatchManager()
+        active_watches = watch_mgr.get_active()
+        if active_watches:
+            logger.info(f"\n>>> [4/4] Scanning {len(active_watches)} Custom Targeted Watches...")
+            targeted_scanner = TargetedTripScanner(
+                watch_manager=watch_mgr,
+                currency=config.currency,
+                pw_session=pw_session,
             )
-            if verifier.rate_limited and not is_passthrough:
+            targeted_deals = targeted_scanner.scan_all()
+            logger.info(f"Targeted watches scan completed: found {len(targeted_deals)} qualified deals.")
+            all_candidate_deals.extend(targeted_deals)
+        else:
+            logger.info("\n>>> [4/4] No custom targeted watches active in data/watches.json.")
+
+        # 7. Deduplication, Live Verification, and Alert Dispatch
+        logger.info("\n>>> Evaluating deals against seen_deals.json...")
+        unseen_candidates: list[FlightDeal] = []
+        skipped_duplicates = 0
+
+        for deal in all_candidate_deals:
+            if state_mgr.is_deal_seen(deal):
+                skipped_duplicates += 1
                 continue
-            if not is_passthrough:
-                if google_requests_sent > 0:
-                    _t.sleep(_r.uniform(2.5, 4.0))  # Jittered pacing prevents rate limits
-                google_requests_sent += 1
-
-            verified_deal = verifier.verify_deal(cand)
-            if verified_deal:
-                new_alert_deals.append(verified_deal)
-                state_mgr.mark_deal_seen(verified_deal)
-            elif verifier.last_status == "rejected":
-                # Only mark genuinely rejected fares as seen; never bury 429/error candidates
-                state_mgr.mark_deal_seen(cand)
+            unseen_candidates.append(deal)
 
         logger.info(
-            f"Verification complete: {len(new_alert_deals)} of {len(candidates_to_verify)} "
-            f"candidates confirmed live and bookable."
-            + (" (stopped Google HTML checks early due to HTTP 429/CAPTCHA)" if verifier.rate_limited else "")
+            f"Evaluation summary: {len(all_candidate_deals)} total candidates, "
+            f"{skipped_duplicates} duplicate/already-alerted, {len(unseen_candidates)} unseen candidates to verify."
         )
+
+        new_alert_deals: list[FlightDeal] = []
+        if unseen_candidates:
+            # Prioritize mistake fares, pre-verified deals, and steep statistical drops before raw price
+            def _candidate_priority(d: FlightDeal) -> tuple[int, float, float, float]:
+                is_high_prio = d.deal_type in (
+                    DealType.MISTAKE_FARE,
+                    DealType.SECRET_FLYING,
+                    DealType.TARGETED_TRIP,
+                    DealType.REPRICE_CREDIT,
+                )
+                drop = float(d.drop_pct or d.extra_metadata.get("explore_drop_pct") or 0.0)
+                z = float(d.extra_metadata.get("z_score") or d.extra_metadata.get("explore_z_score") or 0.0)
+                return (0 if is_high_prio else 1, -drop, -z, d.price)
+
+            unseen_candidates.sort(key=_candidate_priority)
+
+            # Cap verifications per run to avoid Google HTTP 429 bot blocking on CI runners
+            max_verifications = config.max_verifications_per_run
+            candidates_to_verify = unseen_candidates[:max_verifications]
+            logger.info(
+                f"\n>>> Running Live Verification on top {len(candidates_to_verify)} "
+                f"of {len(unseen_candidates)} unseen candidates..."
+            )
+
+            verifier = FlightVerifier(config, state_mgr=state_mgr, pw_session=pw_session)
+            import random as _r
+            import time as _t
+            google_requests_sent = 0
+            for cand in candidates_to_verify:
+                is_passthrough = (
+                    cand.deal_type in (DealType.REPRICE_CREDIT, DealType.TARGETED_TRIP)
+                    or cand.return_date == "Flexible"
+                    or not cand.return_date
+                    or len(cand.departure_date) != 10
+                )
+                if verifier.rate_limited and not is_passthrough:
+                    continue
+                if not is_passthrough:
+                    if google_requests_sent > 0:
+                        _t.sleep(_r.uniform(2.5, 4.0))  # Jittered pacing prevents rate limits
+                    google_requests_sent += 1
+
+                verified_deal = verifier.verify_deal(cand)
+                if verified_deal:
+                    new_alert_deals.append(verified_deal)
+                    state_mgr.mark_deal_seen(verified_deal)
+                elif verifier.last_status == "rejected":
+                    # Only mark genuinely rejected fares as seen; never bury 429/error candidates
+                    state_mgr.mark_deal_seen(cand)
+
+            logger.info(
+                f"Verification complete: {len(new_alert_deals)} of {len(candidates_to_verify)} "
+                f"candidates confirmed live and bookable."
+                + (" (stopped Google HTML checks early due to HTTP 429/CAPTCHA)" if verifier.rate_limited else "")
+            )
 
     # Dispatch alerts for new deals (prioritized and rate-limited to protect carrier SMS limits)
     if new_alert_deals:

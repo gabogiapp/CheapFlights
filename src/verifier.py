@@ -12,7 +12,7 @@ from fli.search.flights import FlightSearchFilters, SearchFlights
 from src.config import TrackerConfig
 from src.ds1_parser import RateLimitedError, query_ds1_flights
 from src.models import DealType, FlightDeal
-from src.playwright_flights import fetch_cheapest_tab_flights
+from src.playwright_flights import PlaywrightFlightSession, fetch_cheapest_tab_flights
 from src.state import StateManager, classify_deal_anomaly
 
 logger = logging.getLogger(__name__)
@@ -30,12 +30,19 @@ def _get_airport_enum(code: str) -> Optional[Airport]:
 class FlightVerifier:
     """Verifies discovered deals against live inventory and records verified round-trip baselines."""
 
-    def __init__(self, config: TrackerConfig, state_mgr: Optional[StateManager] = None):
+    def __init__(
+        self,
+        config: TrackerConfig,
+        state_mgr: Optional[StateManager] = None,
+        pw_session: Optional[PlaywrightFlightSession] = None,
+    ):
         self.config = config
         self.state_mgr = state_mgr
+        self.pw_session = pw_session
         self.search_client = SearchFlights()
         self.last_status: str = "idle"
         self.rate_limited: bool = False
+        self.pw_rate_limited: bool = False
 
     def verify_deal(self, deal: FlightDeal) -> Optional[FlightDeal]:
         """Verify deal against live Google Flights inventory.
@@ -59,16 +66,16 @@ class FlightVerifier:
             self.last_status = "verified"
             return deal
 
-        # 1. Primary: single-request ds:1 parser (75% fewer requests than SearchFlights)
-        live_quote = self._fetch_via_ds1(deal)
+        # 1. Primary: Playwright Cheapest-tab + Best/Other (sees OTA & hidden budget fares)
+        live_quote = None if self.pw_rate_limited else self._fetch_via_playwright(deal)
 
-        # 2. Fallback to fli SearchFlights only on non-rate-limit misses
+        # 2. Fallback to single-request ds:1 parser if Playwright was unavailable, empty, or blocked
+        if live_quote is None:
+            live_quote = self._fetch_via_ds1(deal)
+
+        # 3. Fallback to fli SearchFlights only on non-rate-limit misses
         if live_quote is None and self.last_status != "rate_limited":
             live_quote = self._fetch_via_fli(deal)
-
-        # 3. Last-resort Playwright check only for high-priority mistake fares when rate-limited
-        if live_quote is None and self.last_status == "rate_limited" and deal.deal_type == DealType.MISTAKE_FARE:
-            live_quote = self._fetch_via_playwright(deal)
 
         if live_quote is None:
             return None
@@ -174,7 +181,7 @@ class FlightVerifier:
             return None
 
     def _fetch_via_playwright(self, deal: FlightDeal) -> Optional[dict]:
-        """Browser fallback reserved for high-priority mistake fares when HTTP requests are blocked."""
+        """Primary browser fetcher capturing Google Flights' JS-gated Cheapest tab + SSR fares."""
         try:
             flights = fetch_cheapest_tab_flights(
                 origin=deal.origin,
@@ -185,21 +192,27 @@ class FlightVerifier:
                 seat="economy",
                 currency=deal.currency or self.config.currency,
                 language=self.config.language,
+                session=self.pw_session,
+                raise_on_rate_limit=True,
             )
             if not flights:
                 return None
             best = min(flights, key=lambda f: f["price"])
             if float(best["price"]) <= 0:
                 return None
-            self.rate_limited = False
             return {
                 "price": float(best["price"]),
                 "airline": ", ".join(best.get("airlines") or [deal.airline]),
                 "stops": best.get("stops", deal.stops),
                 "duration_minutes": best.get("total_duration") or deal.duration_minutes,
             }
+        except RateLimitedError as e:
+            logger.warning(f"[PLAYWRIGHT RATE LIMITED] {deal.origin}->{deal.destination}: {e}")
+            self.pw_rate_limited = True
+            self.last_status = "rate_limited"
+            return None
         except Exception as e:
-            logger.debug(f"Playwright verify fallback failed for {deal.origin}->{deal.destination}: {e}")
+            logger.debug(f"Playwright verify lookup failed for {deal.origin}->{deal.destination}: {e}")
             return None
 
     def _evaluate_and_record_live_quote(self, deal: FlightDeal, live_quote: dict) -> Optional[FlightDeal]:
