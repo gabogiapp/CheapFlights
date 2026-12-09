@@ -16,6 +16,44 @@ logger = logging.getLogger(__name__)
 
 SEEN_DEALS_FILE = Path("data/seen_deals.json")
 PRICE_HISTORY_FILE = Path("data/price_history.json")
+EXPLORE_HISTORY_PREFIX = "explore:"
+
+
+def classify_deal_anomaly(
+    *,
+    current_price: float,
+    ceiling: Optional[float],
+    drop_pct: Optional[float],
+    z_score: Optional[float],
+    drop_threshold_pct: float = 35.0,
+    stat_min_pct: float = 25.0,
+    stat_z_threshold: float = 2.0,
+) -> tuple[bool, bool, bool]:
+    """Classify whether a price meets ceiling, statistical drop, or mistake-fare criteria.
+
+    Returns (meets_ceiling, meets_drop, is_mistake_fare).
+    """
+    meets_ceiling = ceiling is not None and current_price <= ceiling
+    meets_pct_drop = drop_pct is not None and drop_pct >= drop_threshold_pct
+    meets_stat_drop = (
+        drop_pct is not None
+        and z_score is not None
+        and drop_pct >= stat_min_pct
+        and z_score >= stat_z_threshold
+    )
+    meets_drop = meets_pct_drop or meets_stat_drop
+
+    is_mistake_fare = bool(
+        (drop_pct is not None and drop_pct >= 50.0)
+        or (
+            drop_pct is not None
+            and z_score is not None
+            and drop_pct >= 40.0
+            and z_score >= 2.5
+        )
+        or (ceiling is not None and current_price <= (ceiling * 0.65))
+    )
+    return meets_ceiling, meets_drop, is_mistake_fare
 
 
 class StateManager:
@@ -87,15 +125,26 @@ class StateManager:
                 "source": deal.source,
             }
 
+    @staticmethod
+    def _route_key(origin: str, destination: str, source: str = "verified") -> str:
+        """Build isolated price-history key so Explore quotes never pollute verified baselines."""
+        base = f"{origin.upper()}-{destination.upper()}"
+        if source == "explore":
+            return f"{EXPLORE_HISTORY_PREFIX}{base}"
+        return base
+
     def record_price(
         self,
         origin: str,
         destination: str,
         price: float,
         dep_month: Optional[str] = None,
+        source: str = "verified",
     ) -> None:
         """Record an observed price for rolling baseline calculation."""
-        route = f"{origin.upper()}-{destination.upper()}"
+        if price is None or price <= 0:
+            return
+        route = self._route_key(origin, destination, source=source)
         now_ts = int(time.time())
         date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
@@ -117,6 +166,42 @@ class StateManager:
                 rec["dep_month"] = dep_month
             self.price_history[route].append(rec)
 
+    def _get_window_prices(
+        self,
+        origin: str,
+        destination: str,
+        days: int = 90,
+        min_observations: int = 3,
+        dep_month: Optional[str] = None,
+        source: str = "verified",
+    ) -> list[float]:
+        """Retrieve rolling window price slice, preferring seasonal month if enough samples exist."""
+        route = self._route_key(origin, destination, source=source)
+        history = self.price_history.get(route, [])
+        if not history:
+            return []
+
+        cutoff_ts = int(time.time()) - (days * 86400)
+        recent_records = [
+            r for r in history if r.get("timestamp", 0) >= cutoff_ts
+        ]
+        if not recent_records:
+            recent_records = history
+
+        if dep_month:
+            seasonal_prices = [
+                float(r["price"])
+                for r in recent_records
+                if r.get("dep_month") == dep_month and r.get("price", 0) > 0
+            ]
+            if len(seasonal_prices) >= min_observations:
+                return seasonal_prices
+
+        route_prices = [float(r["price"]) for r in recent_records if r.get("price", 0) > 0]
+        if len(route_prices) < min_observations:
+            return []
+        return route_prices
+
     def get_rolling_baseline(
         self,
         origin: str,
@@ -124,42 +209,89 @@ class StateManager:
         days: int = 90,
         min_observations: int = 3,
         dep_month: Optional[str] = None,
+        source: str = "verified",
     ) -> Optional[float]:
-        """Compute the rolling median baseline price for a route over an extended window (e.g. 90 days).
-
-        If dep_month is supplied, first attempts to use seasonal data for that departure month.
-        If seasonal data has fewer than min_observations, falls back to the general route history.
-        Returns None if total observations < min_observations (to prevent noisy premature drop alerts).
-        """
-        route = f"{origin.upper()}-{destination.upper()}"
-        history = self.price_history.get(route, [])
-        if not history:
+        """Compute the rolling median baseline price for a route over an extended window (e.g. 90 days)."""
+        prices = self._get_window_prices(
+            origin,
+            destination,
+            days=days,
+            min_observations=min_observations,
+            dep_month=dep_month,
+            source=source,
+        )
+        if not prices:
             return None
+        return float(statistics.median(prices))
 
-        cutoff_ts = int(time.time()) - (days * 86400)
-        recent_records = [
-            r for r in history if r.get("timestamp", 0) >= cutoff_ts
-        ]
+    def evaluate_statistical_anomaly(
+        self,
+        origin: str,
+        destination: str,
+        current_price: float,
+        days: int = 90,
+        min_observations: int = 3,
+        dep_month: Optional[str] = None,
+        source: str = "verified",
+    ) -> dict[str, Any]:
+        """Compute baseline, dispersion (robust MAD/stdev), % drop, and z-score for a fare."""
+        prices = self._get_window_prices(
+            origin,
+            destination,
+            days=days,
+            min_observations=min_observations,
+            dep_month=dep_month,
+            source=source,
+        )
+        if not prices:
+            return {
+                "baseline": None,
+                "mean": None,
+                "stdev": None,
+                "drop_pct": None,
+                "z_score": None,
+                "observations": 0,
+                "historical_min": None,
+                "is_new_low": False,
+            }
 
-        # If not enough records within the cutoff window, check all available records up to retention
-        if not recent_records:
-            recent_records = history
+        baseline = float(statistics.median(prices))
+        if baseline <= 0:
+            return {
+                "baseline": None,
+                "mean": None,
+                "stdev": None,
+                "drop_pct": None,
+                "z_score": None,
+                "observations": len(prices),
+                "historical_min": None,
+                "is_new_low": False,
+            }
 
-        # Tier 1: Try seasonal slice for departure month (e.g. 2027-01)
-        if dep_month:
-            seasonal_prices = [
-                r["price"] for r in recent_records if r.get("dep_month") == dep_month
-            ]
-            if len(seasonal_prices) >= min_observations:
-                return float(statistics.median(seasonal_prices))
+        mean_val = float(statistics.mean(prices))
+        sample_stdev = float(statistics.stdev(prices)) if len(prices) >= 2 else 0.0
+        abs_devs = [abs(p - baseline) for p in prices]
+        mad_sigma = 1.4826 * float(statistics.median(abs_devs))
+        effective_sigma = max(sample_stdev, mad_sigma, baseline * 0.05)
 
-        # Tier 2: Overall route history within rolling window
-        route_prices = [r["price"] for r in recent_records]
-        if len(route_prices) < min_observations:
-            # Insufficient observations to form a dependable baseline
-            return None
+        if current_price < baseline:
+            drop_pct = round(((baseline - current_price) / baseline) * 100.0, 1)
+            z_score = round((baseline - current_price) / effective_sigma, 2)
+        else:
+            drop_pct = 0.0
+            z_score = 0.0
 
-        return float(statistics.median(route_prices))
+        hist_min = min(prices)
+        return {
+            "baseline": baseline,
+            "mean": round(mean_val, 2),
+            "stdev": round(effective_sigma, 2),
+            "drop_pct": drop_pct,
+            "z_score": z_score,
+            "observations": len(prices),
+            "historical_min": hist_min,
+            "is_new_low": current_price < hist_min,
+        }
 
     def evaluate_price_drop(
         self,
@@ -169,26 +301,22 @@ class StateManager:
         days: int = 90,
         min_observations: int = 3,
         dep_month: Optional[str] = None,
+        source: str = "verified",
     ) -> tuple[Optional[float], Optional[float]]:
         """Calculate drop percentage and baseline for a given price.
 
         Returns (drop_pct, baseline_price).
         """
-        baseline = self.get_rolling_baseline(
+        stats = self.evaluate_statistical_anomaly(
             origin,
             destination,
+            current_price=current_price,
             days=days,
             min_observations=min_observations,
             dep_month=dep_month,
+            source=source,
         )
-        if baseline is None or baseline <= 0:
-            return None, None
-
-        if current_price < baseline:
-            drop_pct = round(((baseline - current_price) / baseline) * 100.0, 1)
-            return drop_pct, baseline
-
-        return 0.0, baseline
+        return stats["drop_pct"], stats["baseline"]
 
     def prune_old_state(self, retention_days: Optional[int] = None) -> None:
         """Prune old price history and expired deals to maintain compact JSON files."""

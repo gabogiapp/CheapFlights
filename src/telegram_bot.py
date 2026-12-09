@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import logging
 import os
 import re
@@ -131,6 +132,8 @@ class TelegramWatchBot:
             for w in watches:
                 status_icon = "🟢" if w.active else "⏸️"
                 lowest_str = f" | Best: ${w.lowest_price_found:,.0f}" if w.lowest_price_found else ""
+                if w.lowest_price_found and w.lowest_price_link:
+                    lowest_str += f' (<a href="{html.escape(w.lowest_price_link)}">View</a>)'
                 if w.mode == WatchMode.ARRIVAL_DEADLINE:
                     criteria = f"Must land by {w.must_arrive_by}"
                 elif w.mode == WatchMode.VACATION_WINDOW:

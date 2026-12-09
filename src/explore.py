@@ -20,7 +20,7 @@ from fli.search.explore import SearchExplore
 
 from src.config import TrackerConfig
 from src.models import DealType, FlightDeal
-from src.state import StateManager
+from src.state import StateManager, classify_deal_anomaly
 
 logger = logging.getLogger(__name__)
 
@@ -153,32 +153,58 @@ class ExploreScanner:
                     )
                     ceiling = self.config.get_ceiling_for_region(region)
 
-                    # Compute price drop percentage against rolling baseline (e.g. 90-day window)
-                    drop_pct, baseline = self.state_mgr.evaluate_price_drop(
+                    # Evaluate against both isolated Explore baseline and verified round-trip history
+                    # BEFORE recording today's Explore observation so drops don't dilute themselves.
+                    explore_stats = self.state_mgr.evaluate_statistical_anomaly(
                         origin=origin_code,
                         destination=dest_code,
                         current_price=dest.price,
                         days=self.config.baseline_window_days,
                         min_observations=self.config.min_baseline_observations,
                         dep_month=dep_month,
+                        source="explore",
+                    )
+                    verified_stats = self.state_mgr.evaluate_statistical_anomaly(
+                        origin=origin_code,
+                        destination=dest_code,
+                        current_price=dest.price,
+                        days=self.config.baseline_window_days,
+                        min_observations=self.config.min_baseline_observations,
+                        dep_month=dep_month,
+                        source="verified",
                     )
 
-                    # Evaluate alert qualification
-                    meets_ceiling = ceiling is not None and dest.price <= ceiling
-                    meets_drop_threshold = (
-                        drop_pct is not None
-                        and drop_pct >= self.config.drop_threshold_pct
+                    # Always record Explore fares in the isolated explore: history so all
+                    # routes accumulate rolling 90-day baselines without extra HTTP calls.
+                    self.state_mgr.record_price(
+                        origin=origin_code,
+                        destination=dest_code,
+                        price=dest.price,
+                        dep_month=dep_month,
+                        source="explore",
+                    )
+
+                    active_stats = (
+                        verified_stats
+                        if verified_stats["baseline"] is not None
+                        else explore_stats
+                    )
+                    drop_pct = active_stats["drop_pct"]
+                    baseline = active_stats["baseline"]
+                    z_score = active_stats["z_score"]
+
+                    meets_ceiling, meets_drop_threshold, is_mistake_fare = classify_deal_anomaly(
+                        current_price=dest.price,
+                        ceiling=ceiling,
+                        drop_pct=drop_pct,
+                        z_score=z_score,
+                        drop_threshold_pct=self.config.drop_threshold_pct,
+                        stat_min_pct=self.config.statistical_drop_min_pct,
+                        stat_z_threshold=self.config.statistical_drop_z_score,
                     )
 
                     if not (meets_ceiling or meets_drop_threshold):
                         continue
-
-                    # Detect mistake fare threshold (50%+ drop or 40% below ceiling)
-                    is_mistake_fare = False
-                    if drop_pct and drop_pct >= 50.0:
-                        is_mistake_fare = True
-                    elif ceiling and dest.price <= (ceiling * 0.65):
-                        is_mistake_fare = True
 
                     deal_type = (
                         DealType.MISTAKE_FARE if is_mistake_fare else DealType.EXPLORE_DROP
@@ -219,6 +245,16 @@ class ExploreScanner:
                         drop_pct=drop_pct,
                         deep_link=deep_link,
                         source="google_flights_explore",
+                        extra_metadata={
+                            "explore_baseline": explore_stats["baseline"],
+                            "explore_drop_pct": explore_stats["drop_pct"],
+                            "explore_z_score": explore_stats["z_score"],
+                            "explore_observations": explore_stats["observations"],
+                            "explore_is_new_low": explore_stats["is_new_low"],
+                            "z_score": z_score,
+                            "is_new_low": active_stats["is_new_low"],
+                            "historical_min": active_stats["historical_min"],
+                        },
                     )
                     deals.append(deal)
 

@@ -7,10 +7,49 @@ from datetime import datetime, timedelta
 from typing import Optional
 import urllib.parse
 
+from src.ds1_parser import build_itinerary_booking_url, query_ds1_flights
 from src.models import DealType, FlightDeal, TargetedWatch, WatchMode
+from src.playwright_flights import fetch_cheapest_tab_flights, flight_result_to_dict
 from src.watches import WatchManager
 
 logger = logging.getLogger(__name__)
+
+
+def _to_fli_max_stops(max_stops: Optional[int]):
+    """Map integer max_stops setting to fli MaxStops enum."""
+    from fli.models import MaxStops
+
+    if max_stops == 0:
+        return MaxStops.NON_STOP
+    if max_stops == 1:
+        return MaxStops.ONE_STOP_OR_FEWER
+    if max_stops == 2:
+        return MaxStops.TWO_OR_FEWER_STOPS
+    return MaxStops.ANY
+
+
+def _to_fli_seat(seat: str):
+    """Map cabin class string to fli SeatType enum."""
+    from fli.models import SeatType
+
+    mapping = {
+        "ECONOMY": SeatType.ECONOMY,
+        "PREMIUM_ECONOMY": SeatType.PREMIUM_ECONOMY,
+        "BUSINESS": SeatType.BUSINESS,
+        "FIRST": SeatType.FIRST,
+    }
+    return mapping.get((seat or "ECONOMY").strip().upper(), SeatType.ECONOMY)
+
+
+def _get_airport_enum(code: str):
+    """Retrieve fli Airport enum for an IATA airport code, or None for city/unknown codes."""
+    from fli.models import Airport
+
+    clean = code.strip().upper()
+    try:
+        return getattr(Airport, clean, None) or Airport(clean)
+    except Exception:
+        return None
 
 
 def build_google_flights_url(
@@ -102,6 +141,8 @@ class TargetedTripScanner:
         is_one_way = watch.trip_type.upper() in ("ONE_WAY", "ONE-WAY")
         deals = []
         lowest_overall = float("inf")
+        lowest_link: Optional[str] = None
+        lowest_summary: Optional[str] = None
 
         # 3. Determine departure candidate dates
         dep_candidates = []
@@ -166,7 +207,7 @@ class TargetedTripScanner:
         for orig in origins[:2]:
             for dest in dests[:3]:
                 for dep_date, ret_date in search_pairs:
-                    flights = self._query_fast_flights(
+                    flights = self._query_flights(
                         origin=orig,
                         destination=dest,
                         dep_date=dep_date,
@@ -195,20 +236,22 @@ class TargetedTripScanner:
                                 continue
 
                         price = f["price"]
+                        deep_link = self._resolve_flight_deep_link(
+                            f,
+                            origin=orig,
+                            destination=dest,
+                            dep_date=dep_date,
+                            ret_date=ret_date if not is_one_way else None,
+                            trip_type=watch.trip_type,
+                            seat=watch.cabin_class,
+                        )
                         if price < lowest_overall:
                             lowest_overall = price
+                            lowest_link = deep_link
+                            lowest_summary = self._format_flight_summary(f)
 
                         if watch.target_price > 0 and price > watch.target_price:
                             continue
-
-                        deep_link = build_google_flights_url(
-                            origin=orig,
-                            destination=dest,
-                            departure_date=dep_date,
-                            return_date=ret_date if not is_one_way else None,
-                            trip_type=watch.trip_type,
-                            currency=self.currency,
-                        )
 
                         airline_name = ", ".join(f["airlines"]) if f["airlines"] else "Various"
                         note_parts = []
@@ -241,10 +284,231 @@ class TargetedTripScanner:
                         deals.append(deal)
 
         if lowest_overall < float("inf"):
-            self.watch_manager.update_result(watch.id, lowest_overall)
+            self.watch_manager.update_result(
+                watch.id,
+                lowest_overall,
+                lowest_link=lowest_link,
+                lowest_summary=lowest_summary,
+            )
 
         deals.sort(key=lambda d: d.price)
         return deals[:3]
+
+    def _resolve_flight_deep_link(
+        self,
+        flight: dict,
+        *,
+        origin: str,
+        destination: str,
+        dep_date: str,
+        ret_date: Optional[str],
+        trip_type: str,
+        seat: str,
+    ) -> str:
+        """Build a direct booking link to the exact itinerary when possible, else search link."""
+        is_one_way = trip_type.upper() in ("ONE_WAY", "ONE-WAY") or not ret_date or ret_date == dep_date
+        outbound_legs = flight.get("legs") or []
+        return_legs = flight.get("return_legs") or []
+
+        if is_one_way and outbound_legs:
+            direct = build_itinerary_booking_url(
+                [outbound_legs],
+                is_one_way=True,
+                seat=seat,
+                currency=self.currency,
+            )
+            if direct:
+                return direct
+        elif not is_one_way and outbound_legs and return_legs:
+            direct = build_itinerary_booking_url(
+                [outbound_legs, return_legs],
+                is_one_way=False,
+                seat=seat,
+                currency=self.currency,
+            )
+            if direct:
+                return direct
+
+        return build_google_flights_url(
+            origin=origin,
+            destination=destination,
+            departure_date=dep_date,
+            return_date=ret_date if not is_one_way else None,
+            trip_type=trip_type,
+            currency=self.currency,
+        )
+
+    @staticmethod
+    def _format_flight_summary(flight: dict) -> str:
+        """Format a short human-readable summary of the lowest-priced itinerary."""
+        airline_name = ", ".join(flight.get("airlines") or []) or "Various"
+        stops = int(flight.get("stops", 0))
+        stops_str = "Nonstop" if stops == 0 else ("1 stop" if stops == 1 else f"{stops} stops")
+        legs = flight.get("legs") or []
+        if legs:
+            dep_d = legs[0].get("departure_date", "")
+            dep_t = legs[0].get("departure_time", "")
+            arr_d = legs[-1].get("arrival_date", "")
+            arr_t = legs[-1].get("arrival_time", "")
+            return f"{airline_name} • {stops_str} • {dep_d} {dep_t} → {arr_d} {arr_t}"
+        return f"{airline_name} • {stops_str}"
+
+    @staticmethod
+    def _merge_flight_results(*batches: list[dict]) -> list[dict]:
+        """Merge flight results across sources, deduplicating and keeping lowest price."""
+        by_key: dict[tuple, dict] = {}
+        for batch in batches:
+            for item in batch:
+                legs = item.get("legs") or []
+                if not legs:
+                    continue
+                first_leg = legs[0]
+                last_leg = legs[-1]
+                key = (
+                    first_leg.get("departure_date", ""),
+                    first_leg.get("departure_time", ""),
+                    last_leg.get("arrival_date", ""),
+                    last_leg.get("arrival_time", ""),
+                    int(item.get("stops", 0)),
+                )
+                existing = by_key.get(key)
+                if existing is None or item["price"] < existing["price"]:
+                    by_key[key] = item
+
+        merged = list(by_key.values())
+        merged.sort(key=lambda f: f["price"])
+        return merged
+
+    def _query_flights(
+        self,
+        origin: str,
+        destination: str,
+        dep_date: str,
+        ret_date: Optional[str] = None,
+        max_stops: int = 1,
+        seat: str = "economy",
+    ) -> list[dict]:
+        """Always run fli/ds:1 AND Playwright Cheapest-tab search, then merge lowest fares."""
+        fli_results = self._query_via_fli(
+            origin=origin,
+            destination=destination,
+            dep_date=dep_date,
+            ret_date=ret_date,
+            max_stops=max_stops,
+            seat=seat,
+        )
+        base_results = (
+            fli_results
+            if fli_results is not None
+            else self._query_fast_flights(
+                origin=origin,
+                destination=destination,
+                dep_date=dep_date,
+                ret_date=ret_date,
+                max_stops=max_stops,
+                seat=seat,
+            )
+        )
+        pw_results = self._query_via_playwright(
+            origin=origin,
+            destination=destination,
+            dep_date=dep_date,
+            ret_date=ret_date,
+            max_stops=max_stops,
+            seat=seat,
+        )
+        return self._merge_flight_results(base_results, pw_results)
+
+    def _query_via_playwright(
+        self,
+        origin: str,
+        destination: str,
+        dep_date: str,
+        ret_date: Optional[str] = None,
+        max_stops: int = 1,
+        seat: str = "economy",
+    ) -> list[dict]:
+        """Query Google Flights 'Cheapest' tab via headless Chromium (non-self-transfer only)."""
+        return fetch_cheapest_tab_flights(
+            origin=origin,
+            destination=destination,
+            dep_date=dep_date,
+            ret_date=ret_date,
+            max_stops=max_stops,
+            seat=seat,
+            currency=self.currency,
+            language="en-US",
+        )
+
+    def _query_via_fli(
+        self,
+        origin: str,
+        destination: str,
+        dep_date: str,
+        ret_date: Optional[str] = None,
+        max_stops: int = 1,
+        seat: str = "economy",
+    ) -> Optional[list[dict]]:
+        """Execute search using fli SearchFlights (parses both Best and Other flights).
+
+        Returns None when airport codes are unsupported (e.g. city codes) or on transport error
+        so caller can fall back to the ds:1 HTML parser.
+        """
+        origin_enum = _get_airport_enum(origin)
+        dest_enum = _get_airport_enum(destination)
+        if not origin_enum or not dest_enum:
+            return None
+
+        try:
+            from fli.models import FlightSearchFilters, FlightSegment, PassengerInfo, SortBy, TripType
+            from fli.search import SearchFlights
+
+            segments = [
+                FlightSegment(
+                    departure_airport=[(origin_enum, 0)],
+                    arrival_airport=[(dest_enum, 0)],
+                    travel_date=dep_date,
+                )
+            ]
+            trip_type = TripType.ONE_WAY
+            if ret_date:
+                trip_type = TripType.ROUND_TRIP
+                segments.append(
+                    FlightSegment(
+                        departure_airport=[(dest_enum, 0)],
+                        arrival_airport=[(origin_enum, 0)],
+                        travel_date=ret_date,
+                    )
+                )
+
+            filters = FlightSearchFilters(
+                trip_type=trip_type,
+                passenger_info=PassengerInfo(adults=1),
+                flight_segments=segments,
+                stops=_to_fli_max_stops(max_stops),
+                seat_type=_to_fli_seat(seat),
+                sort_by=SortBy.CHEAPEST,
+            )
+            results = SearchFlights().search(
+                filters,
+                top_n=5,
+                currency=self.currency,
+                language="en-US",
+                country="US",
+            )
+            if results is None:
+                return []
+
+            parsed: list[dict] = []
+            for item in results:
+                converted = flight_result_to_dict(item, source="fli")
+                if converted is not None:
+                    parsed.append(converted)
+
+            return parsed
+        except Exception as e:
+            logger.warning(f"fli search failed for {origin}->{destination} on {dep_date}: {e}; trying fallback")
+            return None
 
     def _query_fast_flights(
         self,
@@ -255,81 +519,20 @@ class TargetedTripScanner:
         max_stops: int = 1,
         seat: str = "economy",
     ) -> list[dict]:
-        """Execute fast-flights query and return parsed flight structures."""
+        """Fallback Google Flights ds:1 query that parses both Best and Other flights safely."""
         try:
-            import fast_flights
-            from fast_flights import FlightQuery, Passengers, create_query, get_flights
-
-            stops_filter = None if (max_stops is None or max_stops >= 99 or max_stops < 0) else max_stops
-            queries = [
-                FlightQuery(
-                    date=dep_date,
-                    from_airport=origin,
-                    to_airport=destination,
-                    max_stops=stops_filter,
-                )
-            ]
-
-            trip_type = "one-way"
-            if ret_date:
-                trip_type = "round-trip"
-                queries.append(
-                    FlightQuery(
-                        date=ret_date,
-                        from_airport=destination,
-                        to_airport=origin,
-                        max_stops=stops_filter,
-                    )
-                )
-
-            query = create_query(
-                flights=queries,
-                trip=trip_type,
-                seat=seat.lower(),
-                passengers=Passengers(adults=1),
+            return query_ds1_flights(
+                origin=origin,
+                destination=destination,
+                dep_date=dep_date,
+                ret_date=ret_date,
+                max_stops=max_stops,
+                seat=seat,
                 currency=self.currency,
+                language="en-US",
             )
-
-            res = get_flights(query)
-            flights = res.flights if hasattr(res, "flights") else res
-            parsed = []
-
-            for f in flights:
-                price = getattr(f, "price", 0.0)
-                if not price or float(price) <= 0:
-                    continue
-
-                airlines = getattr(f, "airlines", [])
-                legs = getattr(f, "flights", [])
-
-                parsed_legs = []
-                for leg in legs:
-                    dep_d = leg.departure.date
-                    dep_t = leg.departure.time
-                    arr_d = leg.arrival.date
-                    arr_t = leg.arrival.time
-                    parsed_legs.append({
-                        "from": leg.from_airport.code if hasattr(leg.from_airport, "code") else str(leg.from_airport),
-                        "to": leg.to_airport.code if hasattr(leg.to_airport, "code") else str(leg.to_airport),
-                        "departure_date": f"{dep_d[0]:04d}-{dep_d[1]:02d}-{dep_d[2]:02d}",
-                        "departure_time": f"{dep_t[0]:02d}:{dep_t[1]:02d}",
-                        "arrival_date": f"{arr_d[0]:04d}-{arr_d[1]:02d}-{arr_d[2]:02d}",
-                        "arrival_time": f"{arr_t[0]:02d}:{arr_t[1]:02d}",
-                        "duration": getattr(leg, "duration", 0),
-                        "plane": getattr(leg, "plane_type", ""),
-                    })
-
-                parsed.append({
-                    "price": float(price),
-                    "airlines": airlines,
-                    "legs": parsed_legs,
-                    "stops": max(0, len(parsed_legs) - 1) if trip_type == "one-way" else (len(parsed_legs) - 2 if len(parsed_legs) >= 2 else 0),
-                    "total_duration": sum(l["duration"] for l in parsed_legs),
-                })
-
-            return parsed
         except Exception as e:
-            logger.warning(f"fast-flights lookup failed for {origin}->{destination} on {dep_date}: {e}")
+            logger.warning(f"fast-flights fallback failed for {origin}->{destination} on {dep_date}: {e}")
             return []
 
     def _scan_arrival_deadline(self, watch: TargetedWatch) -> list[FlightDeal]:
@@ -356,9 +559,11 @@ class TargetedTripScanner:
 
         deals = []
         lowest_overall = float("inf")
+        lowest_link: Optional[str] = None
+        lowest_summary: Optional[str] = None
 
         for dep_date in candidate_dep_dates:
-            flights = self._query_fast_flights(
+            flights = self._query_flights(
                 origin=watch.origin,
                 destination=watch.destination,
                 dep_date=dep_date,
@@ -385,26 +590,28 @@ class TargetedTripScanner:
                 arr_date = outbound_arrival_leg["arrival_date"]
                 arr_time = outbound_arrival_leg["arrival_time"]
 
-                # Strict check: landing must match must_arrive_by date
-                if arr_date != watch.must_arrive_by:
+                # Landing must be on or before must_arrive_by date
+                if arr_date > watch.must_arrive_by:
                     continue
 
                 price = f["price"]
+                deep_link = self._resolve_flight_deep_link(
+                    f,
+                    origin=watch.origin,
+                    destination=watch.destination,
+                    dep_date=dep_date,
+                    ret_date=watch.return_date if watch.trip_type == "ROUND_TRIP" else None,
+                    trip_type=watch.trip_type,
+                    seat=watch.cabin_class,
+                )
                 if price < lowest_overall:
                     lowest_overall = price
+                    lowest_link = deep_link
+                    lowest_summary = self._format_flight_summary(f)
 
                 # Check against target price threshold (0 means watch all prices)
                 if watch.target_price > 0 and price > watch.target_price:
                     continue
-
-                deep_link = build_google_flights_url(
-                    origin=watch.origin,
-                    destination=watch.destination,
-                    departure_date=dep_date,
-                    return_date=watch.return_date if watch.trip_type == "ROUND_TRIP" else None,
-                    trip_type=watch.trip_type,
-                    currency=self.currency,
-                )
 
                 airline_name = ", ".join(f["airlines"]) if f["airlines"] else "Various"
                 arrival_note = f"Lands in {watch.destination} on {arr_date} at {arr_time}"
@@ -436,7 +643,12 @@ class TargetedTripScanner:
                 deals.append(deal)
 
         if lowest_overall < float("inf"):
-            self.watch_manager.update_result(watch.id, lowest_overall)
+            self.watch_manager.update_result(
+                watch.id,
+                lowest_overall,
+                lowest_link=lowest_link,
+                lowest_summary=lowest_summary,
+            )
 
         # Return the best (lowest price) matching flight deals for this watch
         deals.sort(key=lambda d: d.price)
@@ -471,9 +683,11 @@ class TargetedTripScanner:
 
         deals = []
         lowest_overall = float("inf")
+        lowest_link: Optional[str] = None
+        lowest_summary: Optional[str] = None
 
         for dep_date, ret_date in candidate_pairs:
-            flights = self._query_fast_flights(
+            flights = self._query_flights(
                 origin=watch.origin,
                 destination=watch.destination,
                 dep_date=dep_date,
@@ -484,20 +698,22 @@ class TargetedTripScanner:
 
             for f in flights:
                 price = f["price"]
+                deep_link = self._resolve_flight_deep_link(
+                    f,
+                    origin=watch.origin,
+                    destination=watch.destination,
+                    dep_date=dep_date,
+                    ret_date=ret_date,
+                    trip_type="ROUND_TRIP",
+                    seat=watch.cabin_class,
+                )
                 if price < lowest_overall:
                     lowest_overall = price
+                    lowest_link = deep_link
+                    lowest_summary = self._format_flight_summary(f)
 
                 if watch.target_price > 0 and price > watch.target_price:
                     continue
-
-                deep_link = build_google_flights_url(
-                    origin=watch.origin,
-                    destination=watch.destination,
-                    departure_date=dep_date,
-                    return_date=ret_date,
-                    trip_type="ROUND_TRIP",
-                    currency=self.currency,
-                )
 
                 airline_name = ", ".join(f["airlines"]) if f["airlines"] else "Various"
                 notes = f"Vacation window ({dep_date} to {ret_date}, {(datetime.strptime(ret_date, '%Y-%m-%d') - datetime.strptime(dep_date, '%Y-%m-%d')).days} nights)"
@@ -529,7 +745,12 @@ class TargetedTripScanner:
                 deals.append(deal)
 
         if lowest_overall < float("inf"):
-            self.watch_manager.update_result(watch.id, lowest_overall)
+            self.watch_manager.update_result(
+                watch.id,
+                lowest_overall,
+                lowest_link=lowest_link,
+                lowest_summary=lowest_summary,
+            )
 
         deals.sort(key=lambda d: d.price)
         return deals[:3]
@@ -540,7 +761,7 @@ class TargetedTripScanner:
             logger.warning(f"Watch {watch.id} has FIXED_DATES mode but missing departure_date.")
             return []
 
-        flights = self._query_fast_flights(
+        flights = self._query_flights(
             origin=watch.origin,
             destination=watch.destination,
             dep_date=watch.departure_date,
@@ -551,23 +772,27 @@ class TargetedTripScanner:
 
         deals = []
         lowest_overall = float("inf")
+        lowest_link: Optional[str] = None
+        lowest_summary: Optional[str] = None
 
         for f in flights:
             price = f["price"]
+            deep_link = self._resolve_flight_deep_link(
+                f,
+                origin=watch.origin,
+                destination=watch.destination,
+                dep_date=watch.departure_date,
+                ret_date=watch.return_date if watch.trip_type == "ROUND_TRIP" else None,
+                trip_type=watch.trip_type,
+                seat=watch.cabin_class,
+            )
             if price < lowest_overall:
                 lowest_overall = price
+                lowest_link = deep_link
+                lowest_summary = self._format_flight_summary(f)
 
             if watch.target_price > 0 and price > watch.target_price:
                 continue
-
-            deep_link = build_google_flights_url(
-                origin=watch.origin,
-                destination=watch.destination,
-                departure_date=watch.departure_date,
-                return_date=watch.return_date if watch.trip_type == "ROUND_TRIP" else None,
-                trip_type=watch.trip_type,
-                currency=self.currency,
-            )
 
             airline_name = ", ".join(f["airlines"]) if f["airlines"] else "Various"
             deal = FlightDeal(
@@ -593,7 +818,12 @@ class TargetedTripScanner:
             deals.append(deal)
 
         if lowest_overall < float("inf"):
-            self.watch_manager.update_result(watch.id, lowest_overall)
+            self.watch_manager.update_result(
+                watch.id,
+                lowest_overall,
+                lowest_link=lowest_link,
+                lowest_summary=lowest_summary,
+            )
 
         deals.sort(key=lambda d: d.price)
         return deals[:3]

@@ -329,7 +329,19 @@ class Notifier:
             )
         else:
             drop_str = f" ({deal.drop_pct:.0f}% below baseline)" if deal.drop_pct else ""
-            baseline_str = f"\n📉 <b>Baseline:</b> ${deal.baseline_price:,.0f} {deal.currency}" if deal.baseline_price else ""
+            z_val = deal.extra_metadata.get("z_score")
+            is_low = deal.extra_metadata.get("is_new_low")
+            stat_bits: list[str] = []
+            if z_val and z_val >= 2.0:
+                stat_bits.append(f"{z_val:.1f}σ outlier")
+            if is_low:
+                stat_bits.append("90d low")
+            stat_suffix = f" ({' • '.join(stat_bits)})" if stat_bits else ""
+            baseline_str = (
+                f"\n📉 <b>Baseline:</b> ${deal.baseline_price:,.0f} {deal.currency}{html.escape(stat_suffix)}"
+                if deal.baseline_price
+                else ""
+            )
             text = (
                 f"<b>{badge_esc}</b>\n"
                 f"━━━━━━━━━━━━━━━━━━\n"

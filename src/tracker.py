@@ -71,6 +71,7 @@ def run_tracker(
             watches=config.pinned_watches,
             currency=config.currency,
             max_layover_hours=config.max_layover_hours,
+            state_mgr=state_mgr,
         )
         pinned_deals = pinned_watcher.check_all()
         logger.info(f"Pinned watches check completed: {len(pinned_deals)} qualified deals.")
@@ -121,32 +122,58 @@ def run_tracker(
 
     new_alert_deals: list[FlightDeal] = []
     if unseen_candidates:
-        # Sort candidates by price to verify most attractive deals first
-        unseen_candidates.sort(key=lambda d: d.price)
+        # Prioritize mistake fares, pre-verified deals, and steep statistical drops before raw price
+        def _candidate_priority(d: FlightDeal) -> tuple[int, float, float, float]:
+            is_high_prio = d.deal_type in (
+                DealType.MISTAKE_FARE,
+                DealType.SECRET_FLYING,
+                DealType.TARGETED_TRIP,
+                DealType.REPRICE_CREDIT,
+            )
+            drop = float(d.drop_pct or d.extra_metadata.get("explore_drop_pct") or 0.0)
+            z = float(d.extra_metadata.get("z_score") or d.extra_metadata.get("explore_z_score") or 0.0)
+            return (0 if is_high_prio else 1, -drop, -z, d.price)
 
-        # Cap verifications per run (top 15) to maintain speed and avoid Google bot blocking on CI runners
-        candidates_to_verify = unseen_candidates[:15]
+        unseen_candidates.sort(key=_candidate_priority)
+
+        # Cap verifications per run to avoid Google HTTP 429 bot blocking on CI runners
+        max_verifications = config.max_verifications_per_run
+        candidates_to_verify = unseen_candidates[:max_verifications]
         logger.info(
             f"\n>>> Running Live Verification on top {len(candidates_to_verify)} "
             f"of {len(unseen_candidates)} unseen candidates..."
         )
 
         verifier = FlightVerifier(config, state_mgr=state_mgr)
+        import random as _r
         import time as _t
-        for idx, cand in enumerate(candidates_to_verify):
-            if idx > 0:
-                _t.sleep(1.5)  # Polite pause between queries prevents rate limits
+        google_requests_sent = 0
+        for cand in candidates_to_verify:
+            is_passthrough = (
+                cand.deal_type in (DealType.REPRICE_CREDIT, DealType.TARGETED_TRIP)
+                or cand.return_date == "Flexible"
+                or not cand.return_date
+                or len(cand.departure_date) != 10
+            )
+            if verifier.rate_limited and not is_passthrough:
+                continue
+            if not is_passthrough:
+                if google_requests_sent > 0:
+                    _t.sleep(_r.uniform(2.5, 4.0))  # Jittered pacing prevents rate limits
+                google_requests_sent += 1
+
             verified_deal = verifier.verify_deal(cand)
             if verified_deal:
                 new_alert_deals.append(verified_deal)
                 state_mgr.mark_deal_seen(verified_deal)
-            else:
-                # Mark rejected/non-qualifying candidates as seen so we don't repeatedly re-verify them
+            elif verifier.last_status == "rejected":
+                # Only mark genuinely rejected fares as seen; never bury 429/error candidates
                 state_mgr.mark_deal_seen(cand)
 
         logger.info(
             f"Verification complete: {len(new_alert_deals)} of {len(candidates_to_verify)} "
             f"candidates confirmed live and bookable."
+            + (" (stopped Google HTML checks early due to HTTP 429/CAPTCHA)" if verifier.rate_limited else "")
         )
 
     # Dispatch alerts for new deals (prioritized and rate-limited to protect carrier SMS limits)

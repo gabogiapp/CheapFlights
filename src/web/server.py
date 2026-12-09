@@ -177,6 +177,8 @@ class FlightWatcherHandler(BaseHTTPRequestHandler):
                 "success": True,
                 "watch_id": watch_id,
                 "lowest_price": watch.lowest_price_found,
+                "lowest_link": watch.lowest_price_link,
+                "lowest_summary": watch.lowest_price_summary,
                 "deals": deals_out,
             })
             return
@@ -189,6 +191,18 @@ class FlightWatcherHandler(BaseHTTPRequestHandler):
         if path == "/api/scan":
             scanner = TargetedTripScanner(watch_manager=self.watch_manager)
             deals = scanner.scan_all()
+            watches_out = [
+                {
+                    "id": w.id,
+                    "origin": w.origin,
+                    "destination": w.destination,
+                    "target_price": w.target_price,
+                    "lowest_price": w.lowest_price_found,
+                    "lowest_link": w.lowest_price_link,
+                    "lowest_summary": w.lowest_price_summary,
+                }
+                for w in self.watch_manager.get_active()
+            ]
             self._send_json({
                 "success": True,
                 "count": len(deals),
@@ -198,12 +212,16 @@ class FlightWatcherHandler(BaseHTTPRequestHandler):
                         "destination": d.destination,
                         "price": d.price,
                         "airline": d.airline,
+                        "stops": d.stops,
+                        "duration": d.formatted_duration,
                         "departure_date": d.departure_date,
                         "return_date": d.return_date,
                         "deep_link": d.deep_link,
+                        "notes": d.notes,
                     }
                     for d in deals
                 ],
+                "watches": watches_out,
             })
             return
 

@@ -70,6 +70,8 @@ class WatchManager:
                     created_at=item.get("created_at", datetime.now(timezone.utc).isoformat()),
                     last_checked=item.get("last_checked"),
                     lowest_price_found=float(item["lowest_price_found"]) if item.get("lowest_price_found") else None,
+                    lowest_price_link=item.get("lowest_price_link"),
+                    lowest_price_summary=item.get("lowest_price_summary"),
                 )
                 watches.append(watch)
 
@@ -146,12 +148,22 @@ class WatchManager:
                 return w.active
         return None
 
-    def update_result(self, watch_id: str, lowest_price: float) -> None:
-        """Record check timestamp and lowest price found."""
+    def update_result(
+        self,
+        watch_id: str,
+        lowest_price: float,
+        lowest_link: Optional[str] = None,
+        lowest_summary: Optional[str] = None,
+    ) -> None:
+        """Record check timestamp, lowest price found, and optional booking link/summary."""
         for w in self.watches:
             if w.id == watch_id:
                 w.last_checked = datetime.now(timezone.utc).isoformat()
                 w.lowest_price_found = lowest_price
+                if lowest_link is not None:
+                    w.lowest_price_link = lowest_link
+                if lowest_summary is not None:
+                    w.lowest_price_summary = lowest_summary
                 self.save()
                 break
 

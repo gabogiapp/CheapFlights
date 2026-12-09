@@ -2,8 +2,8 @@ name: Flight Deal Tracker
 
 on:
   schedule:
-    # Run every 15 minutes
-    - cron: '*/15 * * * *'
+    # Run every 30 minutes (balances mistake-fare speed vs Google Flights 429 rate limits)
+    - cron: '*/30 * * * *'
     # Optional Burst Schedule for Travel Deal Tuesday (December 1, 2026):
     # To run every 15 minutes during Deal Tuesday, uncomment the following line:
     # - cron: '*/15 * 1 12 *'
@@ -41,6 +41,9 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+
+      - name: Install Playwright Chromium browser
+        run: python -m playwright install --with-deps chromium
 
       - name: Run flight deal orchestrator
         env:

@@ -22,8 +22,10 @@
     "active": true,
     "notes": null,
     "created_at": "2026-11-26T16:11:25.479025+00:00",
-    "last_checked": null,
-    "lowest_price_found": null
+    "last_checked": "2026-12-09T01:34:42.556569+00:00",
+    "lowest_price_found": 594.0,
+    "lowest_price_link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpfEgoyMDI3LTA1LTA4Ih4KA1BWRxIKMjAyNy0wNS0wOBoDTEFYKgJETDICMzgiHwoDTEFYEgoyMDI3LTA1LTA4GgNFV1IqAkRMMgM5NzBqBwgBEgNQVkdyBwgBEgNFV1JAAUgBcAGCAQsI____________AZgBAg&curr=USD&hl=en-US&gl=US",
+    "lowest_price_summary": "Delta \u2022 1 stop \u2022 2027-05-08 19:05 \u2192 2027-05-09 06:00"
   },
   {
     "id": "fco-pvg-29904",
@@ -48,7 +50,9 @@
     "active": true,
     "notes": "Must land Jan 4th",
     "created_at": "2026-11-26T16:11:34.748504+00:00",
-    "last_checked": null,
-    "lowest_price_found": null
+    "last_checked": "2026-12-09T01:34:48.333902+00:00",
+    "lowest_price_found": 541.0,
+    "lowest_price_link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTAxLTAzIh8KA0ZDTxIKMjAyNy0wMS0wMxoDU1pYKgJIVTIDNDM4IiAKA1NaWBIKMjAyNy0wMS0wNBoDUFZHKgJIVTIENzcyMWoHCAESA0ZDT3IHCAESA1BWR0ABSAFwAYIBCwj___________8BmAEC&curr=USD&hl=en-US&gl=US",
+    "lowest_price_summary": "Hainan \u2022 1 stop \u2022 2027-01-03 10:20 \u2192 2027-01-04 10:00"
   }
 ]

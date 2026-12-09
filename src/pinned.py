@@ -10,7 +10,9 @@ from fli.models import Airport, MaxStops, PassengerInfo, SeatType, TripType
 from fli.models.google_flights.flights import FlightSegment
 from fli.search.flights import FlightSearchFilters, SearchFlights
 
+from src.ds1_parser import RateLimitedError, query_ds1_flights
 from src.models import DealType, FlightDeal, PinnedWatch
+from src.state import StateManager
 
 logger = logging.getLogger(__name__)
 
@@ -39,10 +41,12 @@ class PinnedWatcher:
         watches: list[PinnedWatch],
         currency: str = "USD",
         max_layover_hours: float = 6.0,
+        state_mgr: Optional[StateManager] = None,
     ):
         self.watches = watches
         self.currency = currency
         self.max_layover_minutes = int(max_layover_hours * 60)
+        self.state_mgr = state_mgr
         self.search_client = SearchFlights()
 
     def search_via_fli(self, watch: PinnedWatch) -> Optional[FlightDeal]:
@@ -91,7 +95,8 @@ class PinnedWatcher:
                 # Round-trip results come as (outbound, return) tuple
                 if isinstance(item, tuple) and len(item) > 0:
                     outbound = item[0]
-                    price = outbound.price
+                    ret_leg = item[1] if len(item) > 1 else None
+                    price = ret_leg.price if (ret_leg and ret_leg.price is not None) else outbound.price
                     airline = getattr(outbound, "primary_airline_name", None) or (
                         outbound.primary_airline.name if hasattr(outbound, "primary_airline") and outbound.primary_airline else "Various"
                     )
@@ -145,43 +150,27 @@ class PinnedWatcher:
             return None
 
     def search_via_fast_flights_fallback(self, watch: PinnedWatch) -> Optional[FlightDeal]:
-        """Fallback to AWeirdDev/fast-flights if fli encounters schema errors."""
+        """Fallback to safe ds:1 parser if fli encounters schema errors."""
         try:
-            import fast_flights
-            from fast_flights import FlightQuery, Passengers, create_query, get_flights
-
-            q1 = FlightQuery(
-                date=watch.departure_date,
-                from_airport=watch.origin,
-                to_airport=watch.destination,
+            flights = query_ds1_flights(
+                origin=watch.origin,
+                destination=watch.destination,
+                dep_date=watch.departure_date,
+                ret_date=watch.return_date,
                 max_stops=1,
-            )
-            q2 = FlightQuery(
-                date=watch.return_date,
-                from_airport=watch.destination,
-                to_airport=watch.origin,
-                max_stops=1,
-            )
-
-            query = create_query(
-                flights=[q1, q2],
-                trip="round-trip",
-                seat="economy",
-                passengers=Passengers(adults=1),
+                seat=watch.cabin_class,
                 currency=self.currency,
             )
-            res = get_flights(query)
-            flights = res.flights if hasattr(res, "flights") else res
             if not flights:
                 return None
 
-            best_flight = min(flights, key=lambda f: getattr(f, "price", float("inf")))
-            price = float(getattr(best_flight, "price", 0.0))
+            best_flight = min(flights, key=lambda f: f["price"])
+            price = float(best_flight["price"])
             if price <= 0:
                 return None
 
-            airlines = getattr(best_flight, "airlines", ["Various"])
-            airline_str = ", ".join(airlines) if isinstance(airlines, list) else str(airlines)
+            airlines = best_flight.get("airlines") or ["Various"]
+            airline_str = ", ".join(airlines)
 
             deep_link = google_flights_url(
                 watch.origin,
@@ -200,15 +189,18 @@ class PinnedWatcher:
                 currency=self.currency,
                 deal_type=DealType.REPRICE_CREDIT,
                 airline=airline_str,
-                stops=1,
+                stops=best_flight.get("stops", 1),
+                duration_minutes=best_flight.get("total_duration"),
                 booked_price=watch.booked_price,
                 potential_savings=(watch.booked_price - price) if watch.booked_price and price < watch.booked_price else None,
                 deep_link=deep_link,
                 notes=watch.notes,
                 source="fast_flights_fallback",
             )
+        except RateLimitedError:
+            raise
         except Exception as e:
-            logger.warning(f"fast-flights fallback also failed for {watch.origin}->{watch.destination}: {e}")
+            logger.warning(f"ds1 lookup failed for {watch.origin}->{watch.destination}: {e}")
             return None
 
     def check_all(self) -> list[FlightDeal]:
@@ -221,16 +213,32 @@ class PinnedWatcher:
                 f"({watch.departure_date} to {watch.return_date}, target: ${watch.target_price})"
             )
 
-            # Try primary (fli)
-            deal = self.search_via_fli(watch)
-
-            # Try fallback (fast-flights) if primary failed
-            if not deal:
-                logger.info(f"Trying fast-flights fallback for {watch.origin} -> {watch.destination}")
+            # Try single-request ds:1 parser first to avoid fli's multi-request throttle
+            deal: Optional[FlightDeal] = None
+            rate_limited = False
+            try:
                 deal = self.search_via_fast_flights_fallback(watch)
+            except RateLimitedError as e:
+                logger.warning(f"Pinned watch {watch.origin}->{watch.destination} hit rate limit: {e}")
+                rate_limited = True
+
+            # Fall back to fli SearchFlights only if not rate-limited
+            if not deal and not rate_limited:
+                logger.info(f"Trying fli SearchFlights fallback for {watch.origin} -> {watch.destination}")
+                deal = self.search_via_fli(watch)
 
             if not deal:
                 continue
+
+            if self.state_mgr and deal.price > 0:
+                dep_month = watch.departure_date[:7] if watch.departure_date else None
+                self.state_mgr.record_price(
+                    origin=watch.origin,
+                    destination=watch.destination,
+                    price=deal.price,
+                    dep_month=dep_month,
+                    source="verified",
+                )
 
             # Check qualification criteria:
             # 1. Price is below target_price

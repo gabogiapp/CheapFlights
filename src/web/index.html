@@ -676,7 +676,9 @@
           : '<span style="color: var(--text-muted); font-size: 11px;">Any price</span>';
 
         const bestPriceDisplay = w.lowest_price_found
-          ? `<span class="price-best">$${Math.round(w.lowest_price_found).toLocaleString()}</span>`
+          ? (w.lowest_price_link
+              ? `<div><a href="${w.lowest_price_link}" target="_blank" rel="noopener" class="price-best" style="text-decoration: underline;" title="Open cheapest flight on Google Flights">$${Math.round(w.lowest_price_found).toLocaleString()} ↗</a></div>${w.lowest_price_summary ? `<div class="criteria-sub">${w.lowest_price_summary}</div>` : ''}<div><a href="${w.lowest_price_link}" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 500; font-size: 11px;">View on Google Flights ↗</a></div>`
+              : `<span class="price-best">$${Math.round(w.lowest_price_found).toLocaleString()}</span>`)
           : '<span style="color: var(--text-muted); font-size: 11px;">Not checked</span>';
 
         const statusPill = w.active
@@ -803,36 +805,61 @@
     }
   }
 
+  function renderLiveResults(titleText, deals, watchSummaries = []) {
+    const box = document.getElementById('liveResult');
+    const title = document.getElementById('liveResultTitle');
+    const list = document.getElementById('liveResultList');
+
+    box.style.display = 'block';
+    title.textContent = titleText;
+    list.innerHTML = '';
+
+    if (deals && deals.length > 0) {
+      deals.forEach(d => {
+        const li = document.createElement('li');
+        const stopsText = d.stops === 0 ? 'Nonstop' : (d.stops === 1 ? '1 stop' : d.stops + ' stops');
+        const route = d.origin && d.destination ? `${d.origin}→${d.destination} • ` : '';
+        li.innerHTML = `
+          <span>
+            <strong>$${Math.round(d.price).toLocaleString()}</strong> • ${route}${d.airline} (${stopsText})${d.notes ? ' • ' + d.notes : ''}
+          </span>
+          ${d.deep_link ? `<a href="${d.deep_link}" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 500; font-size: 11px; margin-left: 12px; white-space: nowrap;">View on Google Flights -></a>` : ''}
+        `;
+        list.appendChild(li);
+      });
+      return;
+    }
+
+    const withLinks = (watchSummaries || []).filter(w => w.lowest_price && w.lowest_link);
+    if (withLinks.length > 0) {
+      withLinks.forEach(w => {
+        const li = document.createElement('li');
+        const routeLabel = w.origin && w.destination ? `<strong>${w.origin}→${w.destination}</strong>: ` : '';
+        li.innerHTML = `
+          <span>
+            ${routeLabel}Cheapest found: <strong>$${Math.round(w.lowest_price).toLocaleString()}</strong>${w.lowest_summary ? ' • ' + w.lowest_summary : ''} <span style="color: var(--text-muted);">(above target budget)</span>
+          </span>
+          <a href="${w.lowest_link}" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 500; font-size: 11px; margin-left: 12px; white-space: nowrap;">View Cheapest Flight on Google Flights -></a>
+        `;
+        list.appendChild(li);
+      });
+    } else {
+      list.innerHTML = '<li style="color: var(--text-muted); padding: 6px 0;">No flights found matching criteria under budget.</li>';
+    }
+  }
+
   async function checkSingleWatch(id) {
     showToast(`Checking live fares for watch ${id}...`);
     try {
       const res = await fetch(`/api/watches/${id}/check`, { method: 'POST' });
       const data = await res.json();
-      loadWatches();
+      await loadWatches();
 
-      const box = document.getElementById('liveResult');
-      const title = document.getElementById('liveResultTitle');
-      const list = document.getElementById('liveResultList');
-
-      box.style.display = 'block';
-      title.textContent = `Live Check Result (Lowest: $${data.lowest_price ? Math.round(data.lowest_price) : 'N/A'})`;
-      list.innerHTML = '';
-
-      if (!data.deals || data.deals.length === 0) {
-        list.innerHTML = '<li style="color: var(--text-muted); padding: 6px 0;">No flights found matching criteria under budget.</li>';
-      } else {
-        data.deals.forEach(d => {
-          const li = document.createElement('li');
-          const stopsText = d.stops === 0 ? 'Nonstop' : (d.stops === 1 ? '1 stop' : d.stops + ' stops');
-          li.innerHTML = `
-            <span>
-              <strong>$${Math.round(d.price)}</strong> • ${d.airline} (${stopsText}) • ${d.notes || ''}
-            </span>
-            <a href="${d.deep_link}" target="_blank" style="color: var(--accent); font-weight: 500; font-size: 11px; margin-left: 12px; white-space: nowrap;">View on Google Flights -></a>
-          `;
-          list.appendChild(li);
-        });
-      }
+      renderLiveResults(
+        `Live Check Result (Lowest: $${data.lowest_price ? Math.round(data.lowest_price).toLocaleString() : 'N/A'})`,
+        data.deals,
+        [{ lowest_price: data.lowest_price, lowest_link: data.lowest_link, lowest_summary: data.lowest_summary }]
+      );
     } catch (err) {
       showToast('Live check failed');
     }
@@ -863,7 +890,18 @@
       const res = await fetch('/api/scan', { method: 'POST' });
       const data = await res.json();
       showToast(`Scan complete: ${data.count} qualified deals found.`);
-      loadWatches();
+      await loadWatches();
+
+      const summaries = (data.watches && data.watches.length > 0)
+        ? data.watches
+        : cachedWatches.filter(w => w.active).map(w => ({
+            origin: w.origin,
+            destination: w.destination,
+            lowest_price: w.lowest_price_found,
+            lowest_link: w.lowest_price_link,
+            lowest_summary: w.lowest_price_summary,
+          }));
+      renderLiveResults(`Full Scan Result (${data.count} under target)`, data.deals, summaries);
     } catch (err) {
       showToast('Scan error');
     } finally {

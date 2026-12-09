@@ -130,6 +130,8 @@ class TargetedWatch:
     created_at: str = ""
     last_checked: Optional[str] = None
     lowest_price_found: Optional[float] = None
+    lowest_price_link: Optional[str] = None
+    lowest_price_summary: Optional[str] = None
 
 
 @dataclass
