@@ -2040,6 +2040,19 @@
     "return_date": "2027-01-25",
     "source": "google_flights_explore"
   },
+  "EWR-HND-2027-03-04-2027-03-18-b875": {
+    "airline": "United",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-03-04",
+    "destination": "HND",
+    "first_seen": "2026-12-10T05:12:31.837230+00:00",
+    "last_seen": "2026-12-10T05:12:31.837230+00:00",
+    "origin": "EWR",
+    "price": 878.0,
+    "return_date": "2027-03-18",
+    "source": "google_flights_explore"
+  },
   "EWR-IST-2027-05-04-2027-05-18-b325": {
     "airline": "British Airways",
     "currency": "USD",
@@ -3977,6 +3990,19 @@
     "return_date": "2027-01-25",
     "source": "google_flights_explore"
   },
+  "JFK-BOM-2027-02-11-2027-02-18-b425": {
+    "airline": "Etihad",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-02-11",
+    "destination": "BOM",
+    "first_seen": "2026-12-10T05:12:39.777735+00:00",
+    "last_seen": "2026-12-10T05:12:39.777735+00:00",
+    "origin": "JFK",
+    "price": 430.0,
+    "return_date": "2027-02-18",
+    "source": "google_flights_explore"
+  },
   "JFK-BOM-2027-03-02-2027-03-09-b350": {
     "airline": "Royal Jordanian",
     "currency": "USD",
@@ -3988,6 +4014,19 @@
     "origin": "JFK",
     "price": 358.0,
     "return_date": "2027-03-09",
+    "source": "google_flights_explore"
+  },
+  "JFK-BOM-2027-03-04-2027-03-11-b425": {
+    "airline": "Etihad",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-03-04",
+    "destination": "BOM",
+    "first_seen": "2026-12-10T05:12:43.040488+00:00",
+    "last_seen": "2026-12-10T05:12:43.040488+00:00",
+    "origin": "JFK",
+    "price": 430.0,
+    "return_date": "2027-03-11",
     "source": "google_flights_explore"
   },
   "JFK-BOM-2027-03-23-2027-03-30-b350": {
@@ -5550,6 +5589,19 @@
     "return_date": "2027-06-08",
     "source": "google_flights_explore"
   },
+  "JFK-DXB-2027-02-11-2027-02-18-b650": {
+    "airline": "Royal Jordanian",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-11",
+    "destination": "DXB",
+    "first_seen": "2026-12-10T05:12:46.843453+00:00",
+    "last_seen": "2026-12-10T05:12:46.843453+00:00",
+    "origin": "JFK",
+    "price": 665.0,
+    "return_date": "2027-02-18",
+    "source": "google_flights_explore"
+  },
   "JFK-Dubai, UAE-April to June 2027-Flexible-b500": {
     "airline": "Gulf Air",
     "currency": "USD",
@@ -6070,6 +6122,19 @@
     "return_date": "2027-02-22",
     "source": "google_flights_explore"
   },
+  "JFK-HND-2027-02-11-2027-02-25-b925": {
+    "airline": "Delta",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-02-11",
+    "destination": "HND",
+    "first_seen": "2026-12-10T05:12:21.698396+00:00",
+    "last_seen": "2026-12-10T05:12:21.698396+00:00",
+    "origin": "JFK",
+    "price": 943.0,
+    "return_date": "2027-02-25",
+    "source": "google_flights_explore"
+  },
   "JFK-HND-2027-02-12-2027-02-26-b875": {
     "airline": "American",
     "currency": "USD",
@@ -6094,6 +6159,19 @@
     "origin": "JFK",
     "price": 828.0,
     "return_date": "2027-03-16",
+    "source": "google_flights_explore"
+  },
+  "JFK-HND-2027-03-04-2027-03-18-b875": {
+    "airline": "American",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-03-04",
+    "destination": "HND",
+    "first_seen": "2026-12-10T05:12:36.159348+00:00",
+    "last_seen": "2026-12-10T05:12:36.159348+00:00",
+    "origin": "JFK",
+    "price": 878.0,
+    "return_date": "2027-03-18",
     "source": "google_flights_explore"
   },
   "JFK-HND-2027-04-15-2027-04-22-b2650": {
@@ -8421,6 +8499,32 @@
     "origin": "JFK",
     "price": 414.0,
     "return_date": "2027-02-21",
+    "source": "google_flights_explore"
+  },
+  "JFK-VIE-2027-02-11-2027-02-25-b400": {
+    "airline": "Air Serbia",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-11",
+    "destination": "VIE",
+    "first_seen": "2026-12-10T05:12:51.865521+00:00",
+    "last_seen": "2026-12-10T05:12:51.865521+00:00",
+    "origin": "JFK",
+    "price": 413.0,
+    "return_date": "2027-02-25",
+    "source": "google_flights_explore"
+  },
+  "JFK-VIE-2027-03-04-2027-03-18-b425": {
+    "airline": "Air Serbia",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-03-04",
+    "destination": "VIE",
+    "first_seen": "2026-12-10T05:12:55.104380+00:00",
+    "last_seen": "2026-12-10T05:12:55.104380+00:00",
+    "origin": "JFK",
+    "price": 441.0,
+    "return_date": "2027-03-18",
     "source": "google_flights_explore"
   },
   "JFK-Vienna, Austria-Limited availability in-Flexible-b325": {
