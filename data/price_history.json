@@ -63,6 +63,12 @@
       "dep_month": "2027-01",
       "price": 668.0,
       "timestamp": 1796937158
+    },
+    {
+      "date": "2026-12-11",
+      "dep_month": "2027-01",
+      "price": 668.0,
+      "timestamp": 1796986991
     }
   ],
   "EWR-MEL": [
@@ -185,6 +191,12 @@
       "dep_month": "2027-02",
       "price": 794.0,
       "timestamp": 1796937171
+    },
+    {
+      "date": "2026-12-11",
+      "dep_month": "2027-02",
+      "price": 842.0,
+      "timestamp": 1796987005
     }
   ],
   "JFK-SIN": [
