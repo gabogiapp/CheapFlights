@@ -220,6 +220,32 @@
     "return_date": "2027-06-01",
     "source": "google_flights_explore"
   },
+  "EWR-BOM-2027-02-15-2027-02-22-b600": {
+    "airline": "Air India and United",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-02-15",
+    "destination": "BOM",
+    "first_seen": "2026-12-14T13:52:40.273418+00:00",
+    "last_seen": "2026-12-14T13:52:40.273418+00:00",
+    "origin": "EWR",
+    "price": 616.0,
+    "return_date": "2027-02-22",
+    "source": "google_flights_explore"
+  },
+  "EWR-BOM-2027-02-15-2027-03-01-b600": {
+    "airline": "Air India and United",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-02-15",
+    "destination": "BOM",
+    "first_seen": "2026-12-14T13:52:44.418871+00:00",
+    "last_seen": "2026-12-14T13:52:44.418871+00:00",
+    "origin": "EWR",
+    "price": 616.0,
+    "return_date": "2027-03-01",
+    "source": "google_flights_explore"
+  },
   "EWR-BUD-2027-05-18-2027-06-01-b350": {
     "airline": "SWISS",
     "currency": "USD",
@@ -4133,6 +4159,19 @@
     "return_date": "2027-02-18",
     "source": "google_flights_explore"
   },
+  "JFK-BOM-2027-02-15-2027-02-22-b350": {
+    "airline": "Etihad",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-02-15",
+    "destination": "BOM",
+    "first_seen": "2026-12-14T13:53:07.888805+00:00",
+    "last_seen": "2026-12-14T13:53:07.888805+00:00",
+    "origin": "JFK",
+    "price": 353.0,
+    "return_date": "2027-02-22",
+    "source": "google_flights_explore"
+  },
   "JFK-BOM-2027-03-02-2027-03-09-b350": {
     "airline": "Royal Jordanian",
     "currency": "USD",
@@ -7188,6 +7227,32 @@
     "return_date": "2027-02-19",
     "source": "google_flights_explore"
   },
+  "JFK-LHR-2027-02-15-2027-02-22-b575": {
+    "airline": "Tap Air Portugal",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-02-15",
+    "destination": "LHR",
+    "first_seen": "2026-12-14T13:52:57.575446+00:00",
+    "last_seen": "2026-12-14T13:52:57.575446+00:00",
+    "origin": "JFK",
+    "price": 584.0,
+    "return_date": "2027-02-22",
+    "source": "google_flights_explore"
+  },
+  "JFK-LHR-2027-02-15-2027-03-01-b300": {
+    "airline": "British Airways and Aer Lingus",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-02-15",
+    "destination": "LHR",
+    "first_seen": "2026-12-14T13:52:49.012937+00:00",
+    "last_seen": "2026-12-14T13:52:49.012937+00:00",
+    "origin": "JFK",
+    "price": 313.0,
+    "return_date": "2027-03-01",
+    "source": "google_flights_explore"
+  },
   "JFK-LHR-2027-02-17-2027-02-24-b300": {
     "airline": "British Airways",
     "currency": "USD",
@@ -7290,6 +7355,32 @@
     "origin": "JFK",
     "price": 323.0,
     "return_date": "2027-03-14",
+    "source": "google_flights_explore"
+  },
+  "JFK-LHR-2027-03-08-2027-03-15-b300": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-03-08",
+    "destination": "LHR",
+    "first_seen": "2026-12-14T13:53:01.634729+00:00",
+    "last_seen": "2026-12-14T13:53:01.634729+00:00",
+    "origin": "JFK",
+    "price": 315.0,
+    "return_date": "2027-03-15",
+    "source": "google_flights_explore"
+  },
+  "JFK-LHR-2027-03-08-2027-03-22-b300": {
+    "airline": "British Airways and Aer Lingus",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-03-08",
+    "destination": "LHR",
+    "first_seen": "2026-12-14T13:52:53.421132+00:00",
+    "last_seen": "2026-12-14T13:52:53.421132+00:00",
+    "origin": "JFK",
+    "price": 313.0,
+    "return_date": "2027-03-22",
     "source": "google_flights_explore"
   },
   "JFK-LHR-2027-03-10-2027-03-17-b300": {
