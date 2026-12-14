@@ -3470,6 +3470,19 @@
     "return_date": "2026-12-17",
     "source": "google_flights_explore"
   },
+  "EWR-MEL-2027-01-04-2027-01-11-b2750": {
+    "airline": "United",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-01-04",
+    "destination": "MEL",
+    "first_seen": "2026-12-14T00:02:40.020015+00:00",
+    "last_seen": "2026-12-14T00:02:40.020015+00:00",
+    "origin": "EWR",
+    "price": 2771.0,
+    "return_date": "2027-01-11",
+    "source": "google_flights_explore"
+  },
   "EWR-MEL-2027-04-14-2027-04-21-b900": {
     "airline": "United",
     "currency": "USD",
@@ -3715,6 +3728,19 @@
     "origin": "EWR",
     "price": 791.0,
     "return_date": "2027-01-31",
+    "source": "google_flights_explore"
+  },
+  "EWR-SYD-2027-01-25-2027-02-01-b775": {
+    "airline": "United",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-01-25",
+    "destination": "SYD",
+    "first_seen": "2026-12-14T00:02:06.554855+00:00",
+    "last_seen": "2026-12-14T00:02:06.554855+00:00",
+    "origin": "EWR",
+    "price": 791.0,
+    "return_date": "2027-02-01",
     "source": "google_flights_explore"
   },
   "FCO-PVG-2027-01-03-2027-01-03-b475": {
@@ -4066,6 +4092,19 @@
     "origin": "JFK",
     "price": 353.0,
     "return_date": "2027-01-31",
+    "source": "google_flights_explore"
+  },
+  "JFK-BOM-2027-01-25-2027-02-01-b350": {
+    "airline": "Etihad",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-01-25",
+    "destination": "BOM",
+    "first_seen": "2026-12-14T00:01:46.895376+00:00",
+    "last_seen": "2026-12-14T00:01:46.895376+00:00",
+    "origin": "JFK",
+    "price": 353.0,
+    "return_date": "2027-02-01",
     "source": "google_flights_explore"
   },
   "JFK-BOM-2027-02-11-2027-02-18-b350": {
@@ -4926,6 +4965,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-Calgary, Canada-February to April 2027-Flexible-b200": {
+    "airline": "WestJet",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "February to April 2027",
+    "destination": "Calgary, Canada",
+    "first_seen": "2026-12-14T00:01:51.773626+00:00",
+    "last_seen": "2026-12-14T00:01:51.773626+00:00",
+    "origin": "JFK",
+    "price": 221.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-Calgary, Canada-February to April 2027-Flexible-b225": {
     "airline": "WestJet",
     "currency": "USD",
@@ -4986,6 +5038,19 @@
     "destination": "Cartagena, Colombia",
     "first_seen": "2026-11-22T20:00:56.042985+00:00",
     "last_seen": "2026-11-22T20:00:56.042985+00:00",
+    "origin": "JFK",
+    "price": 376.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
+  "JFK-Cartagena, Colombia-January to March 2027-Flexible-b375": {
+    "airline": "United Airlines",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to March 2027",
+    "destination": "Cartagena, Colombia",
+    "first_seen": "2026-12-14T00:01:51.773661+00:00",
+    "last_seen": "2026-12-14T00:01:51.773661+00:00",
     "origin": "JFK",
     "price": 376.0,
     "return_date": "Flexible",
@@ -6824,6 +6889,32 @@
     "return_date": "2027-01-11",
     "source": "google_flights_explore"
   },
+  "JFK-LHR-2027-01-04-2027-01-11-b450": {
+    "airline": "Virgin Atlantic",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-01-04",
+    "destination": "LHR",
+    "first_seen": "2026-12-14T00:01:51.773550+00:00",
+    "last_seen": "2026-12-14T00:01:51.773550+00:00",
+    "origin": "JFK",
+    "price": 466.0,
+    "return_date": "2027-01-11",
+    "source": "google_flights_explore"
+  },
+  "JFK-LHR-2027-01-04-2027-01-18-b525": {
+    "airline": "Iberia",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-01-04",
+    "destination": "LHR",
+    "first_seen": "2026-12-14T00:02:25.073656+00:00",
+    "last_seen": "2026-12-14T00:02:25.073656+00:00",
+    "origin": "JFK",
+    "price": 531.0,
+    "return_date": "2027-01-18",
+    "source": "google_flights_explore"
+  },
   "JFK-LHR-2027-01-05-2027-01-12-b300": {
     "airline": "Delta",
     "currency": "USD",
@@ -6978,6 +7069,19 @@
     "origin": "JFK",
     "price": 313.0,
     "return_date": "2027-02-07",
+    "source": "google_flights_explore"
+  },
+  "JFK-LHR-2027-01-25-2027-02-01-b300": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-01-25",
+    "destination": "LHR",
+    "first_seen": "2026-12-14T00:01:31.498894+00:00",
+    "last_seen": "2026-12-14T00:01:31.498894+00:00",
+    "origin": "JFK",
+    "price": 315.0,
+    "return_date": "2027-02-01",
     "source": "google_flights_explore"
   },
   "JFK-LHR-2027-01-27-2027-02-03-b300": {
