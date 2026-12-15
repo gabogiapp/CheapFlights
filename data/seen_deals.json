@@ -3470,19 +3470,6 @@
     "return_date": "2027-05-18",
     "source": "google_flights_explore"
   },
-  "EWR-MEL-2026-12-07-2026-12-14-b7350": {
-    "airline": "Qantas and United",
-    "currency": "USD",
-    "deal_type": "MISTAKE_FARE",
-    "departure_date": "2026-12-07",
-    "destination": "MEL",
-    "first_seen": "2026-11-16T20:25:10.708182+00:00",
-    "last_seen": "2026-11-16T20:25:10.708182+00:00",
-    "origin": "EWR",
-    "price": 7369.0,
-    "return_date": "2026-12-14",
-    "source": "google_flights_explore"
-  },
   "EWR-MEL-2026-12-10-2026-12-17-b7350": {
     "airline": "Qantas and United",
     "currency": "USD",
@@ -4313,6 +4300,32 @@
     "origin": "JFK",
     "price": 386.0,
     "return_date": "2027-04-16",
+    "source": "google_flights_explore"
+  },
+  "JFK-BUD-2027-05-11-2027-05-25-b350": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-05-11",
+    "destination": "BUD",
+    "first_seen": "2026-12-15T11:12:32.269796+00:00",
+    "last_seen": "2026-12-15T11:12:32.269796+00:00",
+    "origin": "JFK",
+    "price": 363.0,
+    "return_date": "2027-05-25",
+    "source": "google_flights_explore"
+  },
+  "JFK-BUD-2027-06-01-2027-06-15-b475": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-06-01",
+    "destination": "BUD",
+    "first_seen": "2026-12-15T11:13:24.717720+00:00",
+    "last_seen": "2026-12-15T11:13:24.717720+00:00",
+    "origin": "JFK",
+    "price": 477.0,
+    "return_date": "2027-06-15",
     "source": "google_flights_explore"
   },
   "JFK-Barcelona, Spain-2026-11-27-Flexible-b375": {
@@ -6265,6 +6278,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-Guyana-January to June 2027-Flexible-b350": {
+    "airline": "JetBlue",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to June 2027",
+    "destination": "Guyana",
+    "first_seen": "2026-12-15T11:13:06.819590+00:00",
+    "last_seen": "2026-12-15T11:13:06.819590+00:00",
+    "origin": "JFK",
+    "price": 350.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-HKG-2027-01-05-2027-01-12-b575": {
     "airline": "Delta",
     "currency": "USD",
@@ -6458,6 +6484,19 @@
     "origin": "JFK",
     "price": 394.0,
     "return_date": "2027-05-22",
+    "source": "google_flights_explore"
+  },
+  "JFK-IST-2027-05-11-2027-05-25-b325": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-05-11",
+    "destination": "IST",
+    "first_seen": "2026-12-15T11:13:06.819527+00:00",
+    "last_seen": "2026-12-15T11:13:06.819527+00:00",
+    "origin": "JFK",
+    "price": 343.0,
+    "return_date": "2027-05-25",
     "source": "google_flights_explore"
   },
   "JFK-International-2026-11-26-Flexible-b150": {
@@ -7799,6 +7838,32 @@
     "return_date": "2027-06-05",
     "source": "google_flights_explore"
   },
+  "JFK-LHR-2027-06-01-2027-06-08-b425": {
+    "airline": "British Airways",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-06-01",
+    "destination": "LHR",
+    "first_seen": "2026-12-15T11:12:49.583596+00:00",
+    "last_seen": "2026-12-15T11:12:49.583596+00:00",
+    "origin": "JFK",
+    "price": 430.0,
+    "return_date": "2027-06-08",
+    "source": "google_flights_explore"
+  },
+  "JFK-LHR-2027-06-01-2027-06-15-b425": {
+    "airline": "British Airways and Aer Lingus",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-06-01",
+    "destination": "LHR",
+    "first_seen": "2026-12-15T11:13:02.318782+00:00",
+    "last_seen": "2026-12-15T11:13:02.318782+00:00",
+    "origin": "JFK",
+    "price": 430.0,
+    "return_date": "2027-06-15",
+    "source": "google_flights_explore"
+  },
   "JFK-Liberia, Costa Rica-2026-11-13-Flexible-b275": {
     "airline": "Various Airlines",
     "currency": "USD",
@@ -8774,6 +8839,19 @@
     "return_date": "2027-05-22",
     "source": "google_flights_explore"
   },
+  "JFK-SSA-2027-05-11-2027-05-25-b400": {
+    "airline": "Delta and LATAM",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-05-11",
+    "destination": "SSA",
+    "first_seen": "2026-12-15T11:13:13.916742+00:00",
+    "last_seen": "2026-12-15T11:13:13.916742+00:00",
+    "origin": "JFK",
+    "price": 415.0,
+    "return_date": "2027-05-25",
+    "source": "google_flights_explore"
+  },
   "JFK-San Juan, Puerto Ric-December 2026 to February-Flexible-b175": {
     "airline": "United Airlines",
     "currency": "USD",
@@ -9019,6 +9097,19 @@
     "origin": "JFK",
     "price": 441.0,
     "return_date": "2027-03-18",
+    "source": "google_flights_explore"
+  },
+  "JFK-VIE-2027-05-11-2027-05-25-b475": {
+    "airline": "Air Serbia",
+    "currency": "USD",
+    "deal_type": "EXPLORE_DROP",
+    "departure_date": "2027-05-11",
+    "destination": "VIE",
+    "first_seen": "2026-12-15T11:13:18.267046+00:00",
+    "last_seen": "2026-12-15T11:13:18.267046+00:00",
+    "origin": "JFK",
+    "price": 483.0,
+    "return_date": "2027-05-25",
     "source": "google_flights_explore"
   },
   "JFK-Vienna, Austria-Limited availability in-Flexible-b325": {
