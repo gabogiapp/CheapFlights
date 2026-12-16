@@ -6538,6 +6538,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-International-January to March 2027-Flexible-b350": {
+    "airline": "American Airlines",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to March 2027",
+    "destination": "International",
+    "first_seen": "2026-12-16T23:16:54.469066+00:00",
+    "last_seen": "2026-12-16T23:16:54.469066+00:00",
+    "origin": "JFK",
+    "price": 368.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-International-January to May 2027-Flexible-b150": {
     "airline": "American Airlines",
     "currency": "USD",
@@ -9005,6 +9018,19 @@
     "last_seen": "2026-11-16T09:35:07.767898+00:00",
     "origin": "JFK",
     "price": 680.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
+  "JFK-Turks and Caicos-December 2026 to February-Flexible-b250": {
+    "airline": "BermudAir",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "December 2026 to February",
+    "destination": "Turks and Caicos",
+    "first_seen": "2026-12-16T23:16:54.469023+00:00",
+    "last_seen": "2026-12-16T23:16:54.469023+00:00",
+    "origin": "JFK",
+    "price": 270.0,
     "return_date": "Flexible",
     "source": "secret_flying"
   },
