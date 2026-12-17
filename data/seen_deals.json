@@ -6512,6 +6512,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-International-2026-12-17-Flexible-b225": {
+    "airline": "Various Airlines",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "2026-12-17",
+    "destination": "International",
+    "first_seen": "2026-12-17T20:58:19.891386+00:00",
+    "last_seen": "2026-12-17T20:58:19.891386+00:00",
+    "origin": "JFK",
+    "price": 229.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-International-January 2027-Flexible-b225": {
     "airline": "Alaska Airlines",
     "currency": "USD",
@@ -6522,6 +6535,19 @@
     "last_seen": "2026-12-02T15:57:45.061966+00:00",
     "origin": "JFK",
     "price": 226.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
+  "JFK-International-January to February 2027-Flexible-b125": {
+    "airline": "JetBlue",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to February 2027",
+    "destination": "International",
+    "first_seen": "2026-12-17T20:58:19.891335+00:00",
+    "last_seen": "2026-12-17T20:58:19.891335+00:00",
+    "origin": "JFK",
+    "price": 141.0,
     "return_date": "Flexible",
     "source": "secret_flying"
   },
