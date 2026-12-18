@@ -6512,6 +6512,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-International-2026-12-18-Flexible-b125": {
+    "airline": "Various Airlines",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "2026-12-18",
+    "destination": "International",
+    "first_seen": "2026-12-18T05:46:43.020016+00:00",
+    "last_seen": "2026-12-18T05:46:43.020016+00:00",
+    "origin": "JFK",
+    "price": 141.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-International-February to March 2027-Flexible-b225": {
     "airline": "JetBlue",
     "currency": "USD",
