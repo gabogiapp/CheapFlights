@@ -9385,6 +9385,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-the US Virgin Island-January to March 2027-Flexible-b275": {
+    "airline": "Delta Air Lines",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to March 2027",
+    "destination": "the US Virgin Island",
+    "first_seen": "2026-12-18T21:37:01.877011+00:00",
+    "last_seen": "2026-12-18T21:37:01.877011+00:00",
+    "origin": "JFK",
+    "price": 281.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "PVG-EWR-2027-05-08-2027-05-08-b575": {
     "airline": "Delta",
     "currency": "USD",
