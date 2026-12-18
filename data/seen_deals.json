@@ -3470,19 +3470,6 @@
     "return_date": "2027-05-18",
     "source": "google_flights_explore"
   },
-  "EWR-MEL-2026-12-10-2026-12-17-b7350": {
-    "airline": "Qantas and United",
-    "currency": "USD",
-    "deal_type": "MISTAKE_FARE",
-    "departure_date": "2026-12-10",
-    "destination": "MEL",
-    "first_seen": "2026-11-19T12:12:15.539075+00:00",
-    "last_seen": "2026-11-19T12:12:15.539075+00:00",
-    "origin": "EWR",
-    "price": 7369.0,
-    "return_date": "2026-12-17",
-    "source": "google_flights_explore"
-  },
   "EWR-MEL-2027-01-04-2027-01-11-b2750": {
     "airline": "United",
     "currency": "USD",
@@ -6520,6 +6507,19 @@
     "destination": "International",
     "first_seen": "2026-12-17T20:58:19.891386+00:00",
     "last_seen": "2026-12-17T20:58:19.891386+00:00",
+    "origin": "JFK",
+    "price": 229.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
+  "JFK-International-February to March 2027-Flexible-b225": {
+    "airline": "JetBlue",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "February to March 2027",
+    "destination": "International",
+    "first_seen": "2026-12-18T00:15:50.893832+00:00",
+    "last_seen": "2026-12-18T00:15:50.893832+00:00",
     "origin": "JFK",
     "price": 229.0,
     "return_date": "Flexible",
