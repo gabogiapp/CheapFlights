@@ -6499,6 +6499,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-International-January to April 2027-Flexible-b200": {
+    "airline": "Alaska Airlines",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to April 2027",
+    "destination": "International",
+    "first_seen": "2026-12-19T17:30:37.149289+00:00",
+    "last_seen": "2026-12-19T17:30:37.149289+00:00",
+    "origin": "JFK",
+    "price": 218.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-International-January to February 2027-Flexible-b125": {
     "airline": "JetBlue",
     "currency": "USD",
