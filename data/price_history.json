@@ -700,6 +700,12 @@
       "dep_month": "2027-04",
       "price": 490.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 628.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-ATH": [
@@ -1194,6 +1200,12 @@
       "dep_month": "2027-04",
       "price": 459.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 696.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-BER": [
@@ -1447,6 +1459,12 @@
       "dep_month": "2027-04",
       "price": 640.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 903.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-BKK": [
@@ -1700,6 +1718,12 @@
       "dep_month": "2027-04",
       "price": 786.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 1361.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-BOM": [
@@ -1929,6 +1953,12 @@
       "dep_month": "2027-04",
       "price": 536.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 666.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-BUD": [
@@ -2411,6 +2441,12 @@
       "dep_month": "2027-04",
       "price": 422.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 319.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-CGK": [
@@ -2659,6 +2695,12 @@
       "dep_month": "2027-03",
       "price": 1320.0,
       "timestamp": 1797629741
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 1329.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-DUB": [
@@ -2912,6 +2954,12 @@
       "dep_month": "2027-04",
       "price": 315.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 399.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-DXB": [
@@ -3159,6 +3207,12 @@
       "dep_month": "2027-04",
       "price": 2932.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 688.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-EDI": [
@@ -3412,6 +3466,12 @@
       "dep_month": "2027-04",
       "price": 411.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 432.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-EZE": [
@@ -3659,6 +3719,12 @@
       "dep_month": "2027-04",
       "price": 925.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 925.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-FCO": [
@@ -3912,6 +3978,12 @@
       "dep_month": "2027-04",
       "price": 453.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 537.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-FLR": [
@@ -4581,6 +4653,12 @@
       "dep_month": "2027-04",
       "price": 969.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 583.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-HND": [
@@ -4828,6 +4906,12 @@
       "dep_month": "2027-04",
       "price": 2655.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 6295.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-IST": [
@@ -5208,6 +5292,12 @@
       "dep_month": "2027-04",
       "price": 884.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 884.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-JNB": [
@@ -5455,6 +5545,12 @@
       "dep_month": "2027-04",
       "price": 739.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 747.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-JTR": [
@@ -6103,6 +6199,12 @@
       "dep_month": "2027-04",
       "price": 315.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 319.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-LIS": [
@@ -6344,6 +6446,12 @@
       "dep_month": "2027-04",
       "price": 681.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 422.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-MAD": [
@@ -7960,6 +8068,12 @@
       "dep_month": "2027-04",
       "price": 805.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 805.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-UBN": [
@@ -9022,6 +9136,12 @@
       "dep_month": "2027-04",
       "price": 176.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 156.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-YVR": [
@@ -9263,6 +9383,12 @@
       "dep_month": "2027-04",
       "price": 487.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 226.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:EWR-YYZ": [
@@ -9492,6 +9618,12 @@
       "dep_month": "2027-04",
       "price": 192.0,
       "timestamp": 1797662635
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 190.0,
+      "timestamp": 1797685007
     }
   ],
   "explore:JFK-AEP": [
@@ -9721,6 +9853,12 @@
       "dep_month": "2027-03",
       "price": 921.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 921.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-AMS": [
@@ -9962,6 +10100,12 @@
       "dep_month": "2027-03",
       "price": 740.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 628.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-ATH": [
@@ -10203,6 +10347,12 @@
       "dep_month": "2027-03",
       "price": 674.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 568.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-BCN": [
@@ -10444,6 +10594,12 @@
       "dep_month": "2027-03",
       "price": 471.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 580.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-BER": [
@@ -10685,6 +10841,12 @@
       "dep_month": "2027-03",
       "price": 716.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 919.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-BKK": [
@@ -10926,6 +11088,12 @@
       "dep_month": "2027-03",
       "price": 491.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 529.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-BOM": [
@@ -11149,6 +11317,12 @@
       "dep_month": "2027-03",
       "price": 372.0,
       "timestamp": 1797629763
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 372.0,
+      "timestamp": 1797685039
     }
   ],
   "explore:JFK-BUD": [
@@ -11378,6 +11552,12 @@
       "dep_month": "2027-03",
       "price": 516.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 516.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-CDG": [
@@ -11619,6 +11799,12 @@
       "dep_month": "2027-03",
       "price": 367.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 314.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-CGK": [
@@ -11854,6 +12040,12 @@
       "dep_month": "2027-03",
       "price": 870.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 537.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-CPT": [
@@ -12035,6 +12227,12 @@
       "dep_month": "2027-03",
       "price": 1320.0,
       "timestamp": 1797629763
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 1329.0,
+      "timestamp": 1797685039
     }
   ],
   "explore:JFK-DUB": [
@@ -12276,6 +12474,12 @@
       "dep_month": "2027-03",
       "price": 522.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 432.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-DUD": [
@@ -12457,6 +12661,12 @@
       "dep_month": "2027-03",
       "price": 2175.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 1579.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-DXB": [
@@ -12680,6 +12890,12 @@
       "dep_month": "2027-03",
       "price": 688.0,
       "timestamp": 1797629763
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 688.0,
+      "timestamp": 1797685039
     }
   ],
   "explore:JFK-EDI": [
@@ -12909,6 +13125,12 @@
       "dep_month": "2027-03",
       "price": 556.0,
       "timestamp": 1797629763
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 432.0,
+      "timestamp": 1797685039
     }
   ],
   "explore:JFK-EZE": [
@@ -13265,6 +13487,12 @@
       "dep_month": "2027-03",
       "price": 516.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 379.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-FLR": [
@@ -13494,6 +13722,12 @@
       "dep_month": "2027-03",
       "price": 643.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 613.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-GIG": [
@@ -13711,6 +13945,12 @@
       "dep_month": "2027-03",
       "price": 456.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 758.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-HKG": [
@@ -13940,6 +14180,12 @@
       "dep_month": "2027-03",
       "price": 661.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 583.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-HND": [
@@ -14145,6 +14391,12 @@
       "dep_month": "2027-03",
       "price": 6246.0,
       "timestamp": 1797629763
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 6246.0,
+      "timestamp": 1797685039
     }
   ],
   "explore:JFK-IPC": [
@@ -14344,6 +14596,12 @@
       "dep_month": "2027-03",
       "price": 1575.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 1432.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-IST": [
@@ -14561,6 +14819,12 @@
       "dep_month": "2027-03",
       "price": 571.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 663.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-ITM": [
@@ -14790,6 +15054,12 @@
       "dep_month": "2027-03",
       "price": 1058.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 891.0,
+      "timestamp": 1797685039
     }
   ],
   "explore:JFK-JNB": [
@@ -15007,6 +15277,12 @@
       "dep_month": "2027-03",
       "price": 747.0,
       "timestamp": 1797629763
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 747.0,
+      "timestamp": 1797685039
     }
   ],
   "explore:JFK-JTR": [
@@ -15315,6 +15591,12 @@
       "dep_month": "2027-02",
       "price": 893.0,
       "timestamp": 1797615207
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 893.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-KZN": [
@@ -15692,6 +15974,12 @@
       "dep_month": "2027-03",
       "price": 315.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 313.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-LIS": [
@@ -15933,6 +16221,12 @@
       "dep_month": "2027-03",
       "price": 531.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 531.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-MAD": [
@@ -16162,6 +16456,12 @@
       "dep_month": "2027-03",
       "price": 414.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 305.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-MEL": [
@@ -16349,6 +16649,12 @@
       "dep_month": "2027-03",
       "price": 850.0,
       "timestamp": 1797629763
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 1560.0,
+      "timestamp": 1797685039
     }
   ],
   "explore:JFK-MLA": [
@@ -16578,6 +16884,12 @@
       "dep_month": "2027-03",
       "price": 699.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 705.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-MRU": [
@@ -16789,6 +17101,12 @@
       "dep_month": "2027-03",
       "price": 1612.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 1612.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-NQZ": [
@@ -16984,6 +17302,12 @@
       "dep_month": "2027-03",
       "price": 903.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 718.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-ORY": [
@@ -17233,6 +17557,12 @@
       "dep_month": "2027-03",
       "price": 563.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 695.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-PUQ": [
@@ -17435,6 +17765,12 @@
       "dep_month": "2027-06",
       "price": 553.0,
       "timestamp": 1797333106
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 995.0,
+      "timestamp": 1797685039
     }
   ],
   "explore:JFK-SEZ": [
@@ -17652,6 +17988,12 @@
       "dep_month": "2027-03",
       "price": 882.0,
       "timestamp": 1797629763
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 1339.0,
+      "timestamp": 1797685039
     }
   ],
   "explore:JFK-SIN": [
@@ -17887,6 +18229,12 @@
       "dep_month": "2027-03",
       "price": 512.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 512.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-SSA": [
@@ -18116,6 +18464,12 @@
       "dep_month": "2027-03",
       "price": 459.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 1190.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-SYD": [
@@ -18333,6 +18687,12 @@
       "dep_month": "2027-03",
       "price": 805.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 848.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-UBN": [
@@ -18647,6 +19007,12 @@
       "dep_month": "2027-03",
       "price": 580.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 650.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-VIE": [
@@ -18882,6 +19248,12 @@
       "dep_month": "2027-03",
       "price": 1200.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 816.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-YUL": [
@@ -19395,6 +19767,12 @@
       "dep_month": "2027-03",
       "price": 441.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 301.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:JFK-ZQN": [
@@ -19576,6 +19954,12 @@
       "dep_month": "2027-03",
       "price": 1839.0,
       "timestamp": 1797629767
+    },
+    {
+      "date": "2026-12-19",
+      "dep_month": "2027-01",
+      "price": 1586.0,
+      "timestamp": 1797685043
     }
   ],
   "explore:LGA-AMS": [
