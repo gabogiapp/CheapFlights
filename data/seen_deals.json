@@ -6616,6 +6616,19 @@
     "return_date": "2027-05-22",
     "source": "google_flights_explore"
   },
+  "JFK-Jeddah, Saudi Arabia-January to March 2027-Flexible-b550": {
+    "airline": "Saudia",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to March 2027",
+    "destination": "Jeddah, Saudi Arabia",
+    "first_seen": "2026-12-19T20:28:23.938088+00:00",
+    "last_seen": "2026-12-19T20:28:23.938088+00:00",
+    "origin": "JFK",
+    "price": 566.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-LCY-2027-01-10-2027-01-24-b325": {
     "airline": "British Airways and Iberia",
     "currency": "USD",
