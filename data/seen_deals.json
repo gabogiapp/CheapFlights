@@ -259,19 +259,6 @@
     "return_date": "2027-06-01",
     "source": "google_flights_explore"
   },
-  "EWR-CDG-2026-12-11-2026-12-18-b300": {
-    "airline": "United",
-    "currency": "USD",
-    "deal_type": "EXPLORE_DROP",
-    "departure_date": "2026-12-11",
-    "destination": "CDG",
-    "first_seen": "2026-11-20T16:47:09.062110+00:00",
-    "last_seen": "2026-11-20T16:47:09.062110+00:00",
-    "origin": "EWR",
-    "price": 310.0,
-    "return_date": "2026-12-18",
-    "source": "google_flights_explore"
-  },
   "EWR-CDG-2026-12-11-2026-12-25-b325": {
     "airline": "SWISS and United",
     "currency": "USD",
@@ -790,19 +777,6 @@
     "origin": "EWR",
     "price": 379.0,
     "return_date": "2027-06-01",
-    "source": "google_flights_explore"
-  },
-  "EWR-DUB-2026-12-11-2026-12-18-b375": {
-    "airline": "United",
-    "currency": "USD",
-    "deal_type": "EXPLORE_DROP",
-    "departure_date": "2026-12-11",
-    "destination": "DUB",
-    "first_seen": "2026-11-20T16:47:29.021692+00:00",
-    "last_seen": "2026-11-20T16:47:29.021692+00:00",
-    "origin": "EWR",
-    "price": 394.0,
-    "return_date": "2026-12-18",
     "source": "google_flights_explore"
   },
   "EWR-DUB-2026-12-12-2026-12-19-b375": {
@@ -2324,19 +2298,6 @@
     "origin": "EWR",
     "price": 280.0,
     "return_date": "2027-05-25",
-    "source": "google_flights_explore"
-  },
-  "EWR-LHR-2026-12-11-2026-12-18-b300": {
-    "airline": "Air Canada",
-    "currency": "USD",
-    "deal_type": "EXPLORE_DROP",
-    "departure_date": "2026-12-11",
-    "destination": "LHR",
-    "first_seen": "2026-11-20T16:47:13.363690+00:00",
-    "last_seen": "2026-11-20T16:47:13.363690+00:00",
-    "origin": "EWR",
-    "price": 313.0,
-    "return_date": "2026-12-18",
     "source": "google_flights_explore"
   },
   "EWR-LHR-2026-12-11-2026-12-25-b325": {
@@ -4354,19 +4315,6 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
-  "JFK-CDG-2026-12-11-2026-12-18-b400": {
-    "airline": "Air France",
-    "currency": "USD",
-    "deal_type": "EXPLORE_DROP",
-    "departure_date": "2026-12-11",
-    "destination": "CDG",
-    "first_seen": "2026-11-20T16:02:22.001220+00:00",
-    "last_seen": "2026-11-20T16:02:22.001220+00:00",
-    "origin": "JFK",
-    "price": 404.0,
-    "return_date": "2026-12-18",
-    "source": "google_flights_explore"
-  },
   "JFK-CDG-2027-01-05-2027-01-12-b300": {
     "airline": "Air France",
     "currency": "USD",
@@ -5107,19 +5055,6 @@
     "price": 475.0,
     "return_date": "Flexible",
     "source": "secret_flying"
-  },
-  "JFK-DUB-2026-12-11-2026-12-18-b375": {
-    "airline": "British Airways",
-    "currency": "USD",
-    "deal_type": "EXPLORE_DROP",
-    "departure_date": "2026-12-11",
-    "destination": "DUB",
-    "first_seen": "2026-11-20T16:02:06.994669+00:00",
-    "last_seen": "2026-11-20T16:02:06.994669+00:00",
-    "origin": "JFK",
-    "price": 384.0,
-    "return_date": "2026-12-18",
-    "source": "google_flights_explore"
   },
   "JFK-DUB-2027-01-05-2027-01-19-b375": {
     "airline": "American and British Airways",
@@ -6887,19 +6822,6 @@
     "origin": "JFK",
     "price": 280.0,
     "return_date": "2027-05-25",
-    "source": "google_flights_explore"
-  },
-  "JFK-LHR-2026-12-11-2026-12-18-b300": {
-    "airline": "American",
-    "currency": "USD",
-    "deal_type": "EXPLORE_DROP",
-    "departure_date": "2026-12-11",
-    "destination": "LHR",
-    "first_seen": "2026-11-20T16:01:34.499802+00:00",
-    "last_seen": "2026-11-20T16:01:34.499802+00:00",
-    "origin": "JFK",
-    "price": 314.0,
-    "return_date": "2026-12-18",
     "source": "google_flights_explore"
   },
   "JFK-LHR-2026-12-11-2026-12-25-b325": {
@@ -9044,6 +8966,19 @@
     "last_seen": "2026-11-13T21:31:40.392488+00:00",
     "origin": "JFK",
     "price": 250.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
+  "JFK-St. Martin-Limited availability from-Flexible-b250": {
+    "airline": "JetBlue",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "Limited availability from",
+    "destination": "St. Martin",
+    "first_seen": "2026-12-19T01:03:16.775214+00:00",
+    "last_seen": "2026-12-19T01:03:16.775214+00:00",
+    "origin": "JFK",
+    "price": 262.0,
     "return_date": "Flexible",
     "source": "secret_flying"
   },
