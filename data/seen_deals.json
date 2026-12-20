@@ -8722,6 +8722,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-Porto Alegre, Brazil-March to June 2027-Flexible-b475": {
+    "airline": "Copa Airlines",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "March to June 2027",
+    "destination": "Porto Alegre, Brazil",
+    "first_seen": "2026-12-20T19:31:55.806155+00:00",
+    "last_seen": "2026-12-20T19:31:55.806155+00:00",
+    "origin": "JFK",
+    "price": 499.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-Porto, Portugal-2026-11-13-Flexible-b200": {
     "airline": "Various Airlines",
     "currency": "USD",
