@@ -779,19 +779,6 @@
     "return_date": "2027-06-01",
     "source": "google_flights_explore"
   },
-  "EWR-DUB-2026-12-13-2026-12-20-b375": {
-    "airline": "United",
-    "currency": "USD",
-    "deal_type": "EXPLORE_DROP",
-    "departure_date": "2026-12-13",
-    "destination": "DUB",
-    "first_seen": "2026-11-22T04:48:59.580222+00:00",
-    "last_seen": "2026-11-22T04:48:59.580222+00:00",
-    "origin": "EWR",
-    "price": 394.0,
-    "return_date": "2026-12-20",
-    "source": "google_flights_explore"
-  },
   "EWR-DUB-2026-12-26-2027-01-02-b400": {
     "airline": "Air Canada",
     "currency": "USD",
@@ -2298,19 +2285,6 @@
     "origin": "EWR",
     "price": 336.0,
     "return_date": "2026-12-25",
-    "source": "google_flights_explore"
-  },
-  "EWR-LHR-2026-12-13-2026-12-20-b325": {
-    "airline": "Air Canada",
-    "currency": "USD",
-    "deal_type": "EXPLORE_DROP",
-    "departure_date": "2026-12-13",
-    "destination": "LHR",
-    "first_seen": "2026-11-22T04:48:49.582926+00:00",
-    "last_seen": "2026-11-22T04:48:49.582926+00:00",
-    "origin": "EWR",
-    "price": 348.0,
-    "return_date": "2026-12-20",
     "source": "google_flights_explore"
   },
   "EWR-LHR-2026-12-13-2026-12-27-b350": {
@@ -6887,19 +6861,6 @@
     "origin": "JFK",
     "price": 339.0,
     "return_date": "2026-12-25",
-    "source": "google_flights_explore"
-  },
-  "JFK-LHR-2026-12-13-2026-12-20-b325": {
-    "airline": "Delta and Virgin Atlantic",
-    "currency": "USD",
-    "deal_type": "EXPLORE_DROP",
-    "departure_date": "2026-12-13",
-    "destination": "LHR",
-    "first_seen": "2026-11-22T04:48:52.180120+00:00",
-    "last_seen": "2026-11-22T04:48:52.180120+00:00",
-    "origin": "JFK",
-    "price": 349.0,
-    "return_date": "2026-12-20",
     "source": "google_flights_explore"
   },
   "JFK-LHR-2026-12-14-2026-12-21-b325": {
