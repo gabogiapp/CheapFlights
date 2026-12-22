@@ -8306,6 +8306,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-Medellin, Colombia-January to March 2027-Flexible-b350": {
+    "airline": "Arajet",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to March 2027",
+    "destination": "Medellin, Colombia",
+    "first_seen": "2026-12-22T07:22:36.548835+00:00",
+    "last_seen": "2026-12-22T07:22:36.548835+00:00",
+    "origin": "JFK",
+    "price": 350.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-Medellin, Colombia-Limited availability from-Flexible-b350": {
     "airline": "Arajet",
     "currency": "USD",
