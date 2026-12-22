@@ -2300,19 +2300,6 @@
     "return_date": "2026-12-27",
     "source": "google_flights_explore"
   },
-  "EWR-LHR-2026-12-14-2026-12-21-b325": {
-    "airline": "Air Canada",
-    "currency": "USD",
-    "deal_type": "EXPLORE_DROP",
-    "departure_date": "2026-12-14",
-    "destination": "LHR",
-    "first_seen": "2026-11-23T00:37:20.018611+00:00",
-    "last_seen": "2026-11-23T00:37:20.018611+00:00",
-    "origin": "EWR",
-    "price": 348.0,
-    "return_date": "2026-12-21",
-    "source": "google_flights_explore"
-  },
   "EWR-LHR-2026-12-14-2026-12-28-b350": {
     "airline": "Austrian",
     "currency": "USD",
@@ -6226,19 +6213,6 @@
     "return_date": "2027-01-25",
     "source": "google_flights_explore"
   },
-  "JFK-HND-2026-12-07-2026-12-21-b825": {
-    "airline": "American",
-    "currency": "USD",
-    "deal_type": "MISTAKE_FARE",
-    "departure_date": "2026-12-07",
-    "destination": "HND",
-    "first_seen": "2026-11-16T20:25:10.708206+00:00",
-    "last_seen": "2026-11-16T20:25:10.708206+00:00",
-    "origin": "JFK",
-    "price": 828.0,
-    "return_date": "2026-12-21",
-    "source": "google_flights_explore"
-  },
   "JFK-HND-2026-12-10-2026-12-24-b1125": {
     "airline": "Delta",
     "currency": "USD",
@@ -6861,19 +6835,6 @@
     "origin": "JFK",
     "price": 339.0,
     "return_date": "2026-12-25",
-    "source": "google_flights_explore"
-  },
-  "JFK-LHR-2026-12-14-2026-12-21-b325": {
-    "airline": "Delta and Virgin Atlantic",
-    "currency": "USD",
-    "deal_type": "EXPLORE_DROP",
-    "departure_date": "2026-12-14",
-    "destination": "LHR",
-    "first_seen": "2026-11-23T00:37:22.478449+00:00",
-    "last_seen": "2026-11-23T00:37:22.478449+00:00",
-    "origin": "JFK",
-    "price": 349.0,
-    "return_date": "2026-12-21",
     "source": "google_flights_explore"
   },
   "JFK-LHR-2026-12-15-2026-12-22-b325": {
@@ -8761,6 +8722,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-Rio de Janeiro, Braz-April to August 2027-Flexible-b475": {
+    "airline": "Copa Airlines",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "April to August 2027",
+    "destination": "Rio de Janeiro, Braz",
+    "first_seen": "2026-12-22T01:03:28.573534+00:00",
+    "last_seen": "2026-12-22T01:03:28.573534+00:00",
+    "origin": "JFK",
+    "price": 490.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-Rome, Italy-February to March 2027-Flexible-b375": {
     "airline": "Icelandair",
     "currency": "USD",
@@ -8888,6 +8862,19 @@
     "last_seen": "2026-11-13T21:31:40.392559+00:00",
     "origin": "JFK",
     "price": 197.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
+  "JFK-San Juan, Puerto Ric-February to March 2027-Flexible-b175": {
+    "airline": "JetBlue",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "February to March 2027",
+    "destination": "San Juan, Puerto Ric",
+    "first_seen": "2026-12-22T01:03:28.573456+00:00",
+    "last_seen": "2026-12-22T01:03:28.573456+00:00",
+    "origin": "JFK",
+    "price": 175.0,
     "return_date": "Flexible",
     "source": "secret_flying"
   },
