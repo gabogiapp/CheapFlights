@@ -2313,19 +2313,6 @@
     "return_date": "2026-12-28",
     "source": "google_flights_explore"
   },
-  "EWR-LHR-2026-12-15-2026-12-22-b325": {
-    "airline": "Air Canada",
-    "currency": "USD",
-    "deal_type": "EXPLORE_DROP",
-    "departure_date": "2026-12-15",
-    "destination": "LHR",
-    "first_seen": "2026-11-24T04:45:26.019380+00:00",
-    "last_seen": "2026-11-24T04:45:26.019380+00:00",
-    "origin": "EWR",
-    "price": 348.0,
-    "return_date": "2026-12-22",
-    "source": "google_flights_explore"
-  },
   "EWR-LHR-2026-12-29-2027-01-05-b375": {
     "airline": "United",
     "currency": "USD",
@@ -6835,19 +6822,6 @@
     "origin": "JFK",
     "price": 339.0,
     "return_date": "2026-12-25",
-    "source": "google_flights_explore"
-  },
-  "JFK-LHR-2026-12-15-2026-12-22-b325": {
-    "airline": "Delta",
-    "currency": "USD",
-    "deal_type": "EXPLORE_DROP",
-    "departure_date": "2026-12-15",
-    "destination": "LHR",
-    "first_seen": "2026-11-24T04:45:29.427507+00:00",
-    "last_seen": "2026-11-24T04:45:29.427507+00:00",
-    "origin": "JFK",
-    "price": 349.0,
-    "return_date": "2026-12-22",
     "source": "google_flights_explore"
   },
   "JFK-LHR-2026-12-29-2027-01-05-b375": {
