@@ -8371,6 +8371,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-Nairobi, Kenya-May to June 2027-Flexible-b675": {
+    "airline": "Gulf Air",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "May to June 2027",
+    "destination": "Nairobi, Kenya",
+    "first_seen": "2026-12-23T15:32:48.607560+00:00",
+    "last_seen": "2026-12-23T15:32:48.607560+00:00",
+    "origin": "JFK",
+    "price": 699.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-New York, USA-2026-11-13-Flexible-b325": {
     "airline": "Various Airlines",
     "currency": "USD",
