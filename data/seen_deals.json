@@ -5771,6 +5771,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-Dubai, UAE-March to April 2027-Flexible-b500": {
+    "airline": "Saudia",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "March to April 2027",
+    "destination": "Dubai, UAE",
+    "first_seen": "2026-12-23T20:55:23.931978+00:00",
+    "last_seen": "2026-12-23T20:55:23.931978+00:00",
+    "origin": "JFK",
+    "price": 503.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-Dublin, Ireland-February to March 2027-Flexible-b350": {
     "airline": "Icelandair",
     "currency": "USD",
@@ -6431,6 +6444,19 @@
     "last_seen": "2026-12-20T15:04:13.616941+00:00",
     "origin": "JFK",
     "price": 224.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
+  "JFK-International-2026-12-23-Flexible-b400": {
+    "airline": "Various Airlines",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "2026-12-23",
+    "destination": "International",
+    "first_seen": "2026-12-23T20:55:23.931958+00:00",
+    "last_seen": "2026-12-23T20:55:23.931958+00:00",
+    "origin": "JFK",
+    "price": 409.0,
     "return_date": "Flexible",
     "source": "secret_flying"
   },
@@ -8342,6 +8368,19 @@
     "last_seen": "2026-12-01T20:01:53.252995+00:00",
     "origin": "JFK",
     "price": 358.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
+  "JFK-Montego Bay, Jamaica-January to February 2027-Flexible-b250": {
+    "airline": "JetBlue",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to February 2027",
+    "destination": "Montego Bay, Jamaica",
+    "first_seen": "2026-12-23T20:55:23.931921+00:00",
+    "last_seen": "2026-12-23T20:55:23.931921+00:00",
+    "origin": "JFK",
+    "price": 273.0,
     "return_date": "Flexible",
     "source": "secret_flying"
   },
