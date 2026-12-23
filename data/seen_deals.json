@@ -4952,6 +4952,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-Calgary, Canada-January to March 2027-Flexible-b250": {
+    "airline": "WestJet",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to March 2027",
+    "destination": "Calgary, Canada",
+    "first_seen": "2026-12-23T07:41:23.880150+00:00",
+    "last_seen": "2026-12-23T07:41:23.880150+00:00",
+    "origin": "JFK",
+    "price": 257.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-Calgary, Canada-Limited availability in-Flexible-b250": {
     "airline": "WestJet",
     "currency": "USD",
@@ -6509,6 +6522,19 @@
     "last_seen": "2026-12-16T23:16:54.469066+00:00",
     "origin": "JFK",
     "price": 368.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
+  "JFK-International-January to March 2027-Flexible-b400": {
+    "airline": "Alaska Airlines",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to March 2027",
+    "destination": "International",
+    "first_seen": "2026-12-23T07:41:23.880187+00:00",
+    "last_seen": "2026-12-23T07:41:23.880187+00:00",
+    "origin": "JFK",
+    "price": 409.0,
     "return_date": "Flexible",
     "source": "secret_flying"
   },
@@ -8329,6 +8355,19 @@
     "last_seen": "2026-12-05T00:54:55.664614+00:00",
     "origin": "JFK",
     "price": 290.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
+  "JFK-Mumbai, India-April to May 2027-Flexible-b625": {
+    "airline": "Gulf Air",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "April to May 2027",
+    "destination": "Mumbai, India",
+    "first_seen": "2026-12-23T07:41:23.880206+00:00",
+    "last_seen": "2026-12-23T07:41:23.880206+00:00",
+    "origin": "JFK",
+    "price": 638.0,
     "return_date": "Flexible",
     "source": "secret_flying"
   },
