@@ -6239,19 +6239,6 @@
     "return_date": "2027-01-25",
     "source": "google_flights_explore"
   },
-  "JFK-HND-2026-12-10-2026-12-24-b1125": {
-    "airline": "Delta",
-    "currency": "USD",
-    "deal_type": "MISTAKE_FARE",
-    "departure_date": "2026-12-10",
-    "destination": "HND",
-    "first_seen": "2026-11-19T20:30:50.113738+00:00",
-    "last_seen": "2026-11-19T20:30:50.113738+00:00",
-    "origin": "JFK",
-    "price": 1144.0,
-    "return_date": "2026-12-24",
-    "source": "google_flights_explore"
-  },
   "JFK-HND-2026-12-31-2027-01-14-b875": {
     "airline": "American",
     "currency": "USD",
