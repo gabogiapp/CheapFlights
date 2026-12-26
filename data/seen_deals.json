@@ -259,19 +259,6 @@
     "return_date": "2027-06-01",
     "source": "google_flights_explore"
   },
-  "EWR-CDG-2026-12-11-2026-12-25-b325": {
-    "airline": "SWISS and United",
-    "currency": "USD",
-    "deal_type": "EXPLORE_DROP",
-    "departure_date": "2026-12-11",
-    "destination": "CDG",
-    "first_seen": "2026-11-20T16:47:17.174467+00:00",
-    "last_seen": "2026-11-20T16:47:17.174467+00:00",
-    "origin": "EWR",
-    "price": 327.0,
-    "return_date": "2026-12-25",
-    "source": "google_flights_explore"
-  },
   "EWR-CDG-2027-01-05-2027-01-12-b300": {
     "airline": "United",
     "currency": "USD",
@@ -2272,19 +2259,6 @@
     "origin": "EWR",
     "price": 280.0,
     "return_date": "2027-05-25",
-    "source": "google_flights_explore"
-  },
-  "EWR-LHR-2026-12-11-2026-12-25-b325": {
-    "airline": "Austrian",
-    "currency": "USD",
-    "deal_type": "EXPLORE_DROP",
-    "departure_date": "2026-12-11",
-    "destination": "LHR",
-    "first_seen": "2026-11-20T16:47:20.929404+00:00",
-    "last_seen": "2026-11-20T16:47:20.929404+00:00",
-    "origin": "EWR",
-    "price": 336.0,
-    "return_date": "2026-12-25",
     "source": "google_flights_explore"
   },
   "EWR-LHR-2026-12-13-2026-12-27-b350": {
@@ -4926,6 +4900,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-Calgary, Canada-April to June 2027-Flexible-b175": {
+    "airline": "WestJet",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "April to June 2027",
+    "destination": "Calgary, Canada",
+    "first_seen": "2026-12-26T00:54:58.525651+00:00",
+    "last_seen": "2026-12-26T00:54:58.525651+00:00",
+    "origin": "JFK",
+    "price": 189.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-Calgary, Canada-February to April 2027-Flexible-b200": {
     "airline": "WestJet",
     "currency": "USD",
@@ -6874,19 +6861,6 @@
     "origin": "JFK",
     "price": 280.0,
     "return_date": "2027-05-25",
-    "source": "google_flights_explore"
-  },
-  "JFK-LHR-2026-12-11-2026-12-25-b325": {
-    "airline": "Delta and KLM",
-    "currency": "USD",
-    "deal_type": "EXPLORE_DROP",
-    "departure_date": "2026-12-11",
-    "destination": "LHR",
-    "first_seen": "2026-11-20T16:01:50.292773+00:00",
-    "last_seen": "2026-11-20T16:01:50.292773+00:00",
-    "origin": "JFK",
-    "price": 339.0,
-    "return_date": "2026-12-25",
     "source": "google_flights_explore"
   },
   "JFK-LHR-2026-12-29-2027-01-05-b375": {
