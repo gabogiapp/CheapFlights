@@ -4237,6 +4237,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-Bogota, Colombia-April to May 2027-Flexible-b350": {
+    "airline": "Arajet",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "April to May 2027",
+    "destination": "Bogota, Colombia",
+    "first_seen": "2026-12-27T02:18:02.099819+00:00",
+    "last_seen": "2026-12-27T02:18:02.099819+00:00",
+    "origin": "JFK",
+    "price": 350.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-Brussels, Belgium-January to June 2027-Flexible-b350": {
     "airline": "Scandinavian Airlines",
     "currency": "USD",
