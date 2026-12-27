@@ -4887,6 +4887,19 @@
     "return_date": "2027-02-01",
     "source": "google_flights_explore"
   },
+  "JFK-Cairo, Egypt-February to March 2027-Flexible-b550": {
+    "airline": "Royal Air Maroc",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "February to March 2027",
+    "destination": "Cairo, Egypt",
+    "first_seen": "2026-12-27T16:29:19.888661+00:00",
+    "last_seen": "2026-12-27T16:29:19.888661+00:00",
+    "origin": "JFK",
+    "price": 563.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-Cairo, Egypt-February to March 2027-Flexible-b625": {
     "airline": "Royal Air Maroc",
     "currency": "USD",
@@ -6600,6 +6613,19 @@
     "last_seen": "2026-11-22T20:00:53.042390+00:00",
     "origin": "JFK",
     "price": 201.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
+  "JFK-International-January-Flexible-b125": {
+    "airline": "American Airlines",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January",
+    "destination": "International",
+    "first_seen": "2026-12-27T16:29:19.888615+00:00",
+    "last_seen": "2026-12-27T16:29:19.888615+00:00",
+    "origin": "JFK",
+    "price": 149.0,
     "return_date": "Flexible",
     "source": "secret_flying"
   },
