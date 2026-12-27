@@ -5056,6 +5056,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-Chennai, India-April to June 2027-Flexible-b575": {
+    "airline": "Gulf Air",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "April to June 2027",
+    "destination": "Chennai, India",
+    "first_seen": "2026-12-27T20:56:30.863054+00:00",
+    "last_seen": "2026-12-27T20:56:30.863054+00:00",
+    "origin": "JFK",
+    "price": 597.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-DUB-2027-01-05-2027-01-19-b375": {
     "airline": "American and British Airways",
     "currency": "USD",
