@@ -3730,6 +3730,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-Abu Dhabi, UAE-April to May 2027-Flexible-b600": {
+    "airline": "Gulf Air",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "April to May 2027",
+    "destination": "Abu Dhabi, UAE",
+    "first_seen": "2026-12-28T18:34:04.150681+00:00",
+    "last_seen": "2026-12-28T18:34:04.150681+00:00",
+    "origin": "JFK",
+    "price": 624.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-Abu Dhabi, UAE-November 2026 to March 20-Flexible-b675": {
     "airline": "Royal Jordanian",
     "currency": "USD",
