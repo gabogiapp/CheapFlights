@@ -2261,19 +2261,6 @@
     "return_date": "2027-05-25",
     "source": "google_flights_explore"
   },
-  "EWR-LHR-2026-12-14-2026-12-28-b350": {
-    "airline": "Austrian",
-    "currency": "USD",
-    "deal_type": "EXPLORE_DROP",
-    "departure_date": "2026-12-14",
-    "destination": "LHR",
-    "first_seen": "2026-11-23T00:37:24.778439+00:00",
-    "last_seen": "2026-11-23T00:37:24.778439+00:00",
-    "origin": "EWR",
-    "price": 371.0,
-    "return_date": "2026-12-28",
-    "source": "google_flights_explore"
-  },
   "EWR-LHR-2026-12-29-2027-01-05-b375": {
     "airline": "United",
     "currency": "USD",
