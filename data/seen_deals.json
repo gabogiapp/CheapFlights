@@ -4016,6 +4016,19 @@
     "return_date": "2027-03-09",
     "source": "google_flights_explore"
   },
+  "JFK-BOM-2027-03-02-2027-03-09-b375": {
+    "airline": "Etihad",
+    "currency": "USD",
+    "deal_type": "MISTAKE_FARE",
+    "departure_date": "2027-03-02",
+    "destination": "BOM",
+    "first_seen": "2026-12-29T17:44:34.518171+00:00",
+    "last_seen": "2026-12-29T17:44:34.518171+00:00",
+    "origin": "JFK",
+    "price": 385.0,
+    "return_date": "2027-03-09",
+    "source": "google_flights_explore"
+  },
   "JFK-BOM-2027-03-04-2027-03-11-b425": {
     "airline": "Etihad",
     "currency": "USD",
@@ -4962,6 +4975,19 @@
     "last_seen": "2026-12-01T20:01:27.740756+00:00",
     "origin": "JFK",
     "price": 229.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
+  "JFK-Calgary, Canada-February to March 2027-Flexible-b200": {
+    "airline": "WestJet",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "February to March 2027",
+    "destination": "Calgary, Canada",
+    "first_seen": "2026-12-29T17:44:41.156077+00:00",
+    "last_seen": "2026-12-29T17:44:41.156077+00:00",
+    "origin": "JFK",
+    "price": 217.0,
     "return_date": "Flexible",
     "source": "secret_flying"
   },
@@ -7952,6 +7978,19 @@
     "last_seen": "2026-11-16T02:03:31.343069+00:00",
     "origin": "JFK",
     "price": 291.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
+  "JFK-Liberia, Costa Rica-January to February 2027-Flexible-b325": {
+    "airline": "JetBlue",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to February 2027",
+    "destination": "Liberia, Costa Rica",
+    "first_seen": "2026-12-29T17:44:41.156138+00:00",
+    "last_seen": "2026-12-29T17:44:41.156138+00:00",
+    "origin": "JFK",
+    "price": 325.0,
     "return_date": "Flexible",
     "source": "secret_flying"
   },
