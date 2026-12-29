@@ -4913,6 +4913,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-Calgary, Canada-April 2027-Flexible-b250": {
+    "airline": "United Airlines",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "April 2027",
+    "destination": "Calgary, Canada",
+    "first_seen": "2026-12-29T09:55:25.990273+00:00",
+    "last_seen": "2026-12-29T09:55:25.990273+00:00",
+    "origin": "JFK",
+    "price": 253.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-Calgary, Canada-April to June 2027-Flexible-b175": {
     "airline": "WestJet",
     "currency": "USD",
