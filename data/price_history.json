@@ -441,6 +441,12 @@
       "dep_month": "2027-02",
       "price": 827.0,
       "timestamp": 1798231679
+    },
+    {
+      "date": "2026-12-29",
+      "dep_month": "2027-02",
+      "price": 839.0,
+      "timestamp": 1798585487
     }
   ],
   "JFK-MLA": [
