@@ -5849,6 +5849,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-Dubai, UAE-September to October 2027-Flexible-b575": {
+    "airline": "Gulf Air",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "September to October 2027",
+    "destination": "Dubai, UAE",
+    "first_seen": "2026-12-30T19:05:03.237380+00:00",
+    "last_seen": "2026-12-30T19:05:03.237380+00:00",
+    "origin": "JFK",
+    "price": 587.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-Dublin, Ireland-February to March 2027-Flexible-b350": {
     "airline": "Icelandair",
     "currency": "USD",
