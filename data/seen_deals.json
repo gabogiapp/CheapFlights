@@ -6629,6 +6629,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-International-January to March 2027-Flexible-b200": {
+    "airline": "Alaska Airlines",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to March 2027",
+    "destination": "International",
+    "first_seen": "2026-12-31T00:39:51.949737+00:00",
+    "last_seen": "2026-12-31T00:39:51.949737+00:00",
+    "origin": "JFK",
+    "price": 224.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-International-January to March 2027-Flexible-b350": {
     "airline": "American Airlines",
     "currency": "USD",
@@ -9109,6 +9122,19 @@
     "last_seen": "2026-11-17T22:18:01.255734+00:00",
     "origin": "JFK",
     "price": 171.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
+  "JFK-San Juan, Puerto Ric-January to March 2027-Flexible-b150": {
+    "airline": "JetBlue",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to March 2027",
+    "destination": "San Juan, Puerto Ric",
+    "first_seen": "2026-12-31T00:39:51.949699+00:00",
+    "last_seen": "2026-12-31T00:39:51.949699+00:00",
+    "origin": "JFK",
+    "price": 172.0,
     "return_date": "Flexible",
     "source": "secret_flying"
   },
