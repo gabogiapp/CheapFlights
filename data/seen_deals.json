@@ -6642,6 +6642,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-International-January to March 2027-Flexible-b225": {
+    "airline": "JetBlue",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to March 2027",
+    "destination": "International",
+    "first_seen": "2027-01-01T18:28:26.463938+00:00",
+    "last_seen": "2027-01-01T18:28:26.463938+00:00",
+    "origin": "JFK",
+    "price": 236.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-International-January to March 2027-Flexible-b350": {
     "airline": "American Airlines",
     "currency": "USD",
