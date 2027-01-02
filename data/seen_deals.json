@@ -5030,6 +5030,19 @@
     "return_date": "Flexible",
     "source": "secret_flying"
   },
+  "JFK-Cali, Colombia-January to April 2027-Flexible-b375": {
+    "airline": "Copa Airlines",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to April 2027",
+    "destination": "Cali, Colombia",
+    "first_seen": "2027-01-02T18:55:12.505251+00:00",
+    "last_seen": "2027-01-02T18:55:12.505251+00:00",
+    "origin": "JFK",
+    "price": 381.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
   "JFK-Cali, Colombia-January to March 2027-Flexible-b375": {
     "airline": "Copa Airlines",
     "currency": "USD",
@@ -6262,6 +6275,19 @@
     "last_seen": "2026-11-18T22:28:58.881411+00:00",
     "origin": "JFK",
     "price": 371.0,
+    "return_date": "Flexible",
+    "source": "secret_flying"
+  },
+  "JFK-Guayaquil, Ecuador-January to June 2027-Flexible-b400": {
+    "airline": "JetBlue",
+    "currency": "USD",
+    "deal_type": "SECRET_FLYING",
+    "departure_date": "January to June 2027",
+    "destination": "Guayaquil, Ecuador",
+    "first_seen": "2027-01-02T18:55:12.505307+00:00",
+    "last_seen": "2027-01-02T18:55:12.505307+00:00",
+    "origin": "JFK",
+    "price": 413.0,
     "return_date": "Flexible",
     "source": "secret_flying"
   },
